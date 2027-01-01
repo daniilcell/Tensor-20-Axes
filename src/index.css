@@ -85,6 +85,7 @@
   html {
     scroll-behavior: smooth;
     background-color: rgb(var(--paper));
+    transition: background-color 0.45s ease;
   }
 
   body {
@@ -95,6 +96,9 @@
       "kern" 1,
       "liga" 1;
     -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.45s ease,
+      color 0.45s ease;
   }
 
   /* Ни одного скругления во всём интерфейсе */
@@ -145,7 +149,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[12px] font-semibold text-paper transition-colors duration-150 hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[12px] font-semibold text-paper transition-colors duration-150 hover:-translate-y-px hover:bg-accent hover:text-ink active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-secondary {
@@ -360,6 +364,161 @@
     rgb(var(--ink) / 0.8) 0 6px,
     transparent 6px 12px
   );
+}
+
+
+/* ------------------------------------------------------------------ */
+/*  Курсор-«негатив» над интерактивными элементами                      */
+/* ------------------------------------------------------------------ */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50% !important;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.22s ease,
+    background-color 0.2s ease;
+}
+
+.cursor-ring[data-active="true"] {
+  width: 58px;
+  height: 58px;
+}
+
+.cursor-ring[data-pressed="true"] {
+  width: 32px;
+  height: 32px;
+}
+
+html.cursor-negative,
+html.cursor-negative * {
+  cursor: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Анимации интерфейса                                                */
+/* ------------------------------------------------------------------ */
+@keyframes auroraA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(9vw, 7vh, 0) scale(1.18);
+  }
+  70% {
+    transform: translate3d(-5vw, 12vh, 0) scale(0.94);
+  }
+}
+
+@keyframes auroraB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  40% {
+    transform: translate3d(-10vw, -8vh, 0) scale(0.9);
+  }
+  75% {
+    transform: translate3d(4vw, 10vh, 0) scale(1.16);
+  }
+}
+
+@keyframes auroraC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(12vw, -9vh, 0) scale(1.2);
+  }
+  80% {
+    transform: translate3d(-8vw, -4vh, 0) scale(0.92);
+  }
+}
+
+.aurora__blob--teal {
+  animation: auroraA 26s ease-in-out infinite;
+}
+
+.aurora__blob--amber {
+  animation: auroraB 34s ease-in-out infinite;
+}
+
+.aurora__blob--violet {
+  animation: auroraC 42s ease-in-out infinite;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger > * {
+  animation: riseIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stagger > *:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.11s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.14s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.17s;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 0.2s;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 0.23s;
+}
+.stagger > *:nth-child(n + 9) {
+  animation-delay: 0.26s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob,
+  .stagger > * {
+    animation: none !important;
+  }
+  .cursor-ring {
+    transition: opacity 0.15s linear;
+  }
+}
+
+/* На узких экранах размытие дешевле, а блобы не двигаются */
+@media (max-width: 640px) {
+  .aurora__blob {
+    filter: blur(80px) saturate(1.1);
+    animation: none !important;
+  }
 }
 
 /* ------------------------------------------------------------------ */

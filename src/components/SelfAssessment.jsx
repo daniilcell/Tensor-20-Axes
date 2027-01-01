@@ -12,7 +12,7 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
 
   return (
     <div className="space-y-6 animate-fadeUp">
-      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+      <div className="border-2 border-line bg-surface/45 backdrop-blur-2xl">
         <Spectrum />
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-6 sm:p-8 lg:border-r-2">
@@ -96,7 +96,7 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                       type="button"
                       onClick={() => setRating(sphere.id, n)}
                       aria-label={`${sphere.title}: ${n}`}
-                      className={`num h-6 border-line text-[10px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
+                      className={`num h-6 border-line text-[10px] font-bold tabular-nums transition duration-150 active:translate-y-px [&:not(:last-child)]:border-r-2 ${
                         n === value
                           ? "bg-ink text-paper"
                           : "bg-surface text-muted hover:bg-accent hover:text-ink"

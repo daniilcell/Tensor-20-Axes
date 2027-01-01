@@ -16,7 +16,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
 
   return (
     <div className="space-y-5 animate-fadeUp">
-      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+      <div className="border-2 border-line bg-surface/45 backdrop-blur-2xl">
         <Spectrum />
         <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
@@ -60,13 +60,13 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
         </div>
       </div>
 
-      <div className="grid gap-[2px] border-2 border-line bg-line lg:grid-cols-2">
+      <div className="stagger grid gap-[2px] border-2 border-line bg-line lg:grid-cols-2">
         {CONCEPTS.map((concept, index) => {
           const entry = ratings[concept.id] || {};
           const unknown = Boolean(entry.unknown);
           const value = entry.rating ?? 5;
           return (
-            <div key={concept.id} className="bg-surface p-4 sm:p-5">
+            <div key={concept.id} className="bg-surface/85 p-4 backdrop-blur-md sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <span
@@ -118,7 +118,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                         setEntry(concept.id, { rating: n, unknown: false })
                       }
                       aria-label={`${concept.term}: ${n}`}
-                      className={`num h-5 border-line text-[9px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
+                      className={`num h-5 border-line text-[9px] font-bold tabular-nums transition duration-150 active:translate-y-px [&:not(:last-child)]:border-r-2 ${
                         !unknown && n === value
                           ? "bg-ink text-paper"
                           : "bg-surface text-muted hover:bg-accent hover:text-ink"
@@ -134,7 +134,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                 type="button"
                 onClick={() => setEntry(concept.id, { unknown: !unknown })}
                 aria-pressed={unknown}
-                className="mt-2.5 inline-flex items-center gap-2 text-[11px] text-muted transition-colors hover:text-ink"
+                className="mt-2.5 inline-flex items-center gap-2 text-[11px] text-muted transition duration-150 hover:text-ink"
               >
                 <span
                   className={`flex h-3.5 w-3.5 items-center justify-center border-2 border-line ${
