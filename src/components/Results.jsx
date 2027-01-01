@@ -4,8 +4,6 @@ import {
   Copy,
   SlidersHorizontal,
   Check,
-  Sparkles,
-  GitCompareArrows,
   Layers,
   Wallet,
   Users,
@@ -13,7 +11,6 @@ import {
   Cpu,
   AlertTriangle,
   RotateCcw,
-  Info,
 } from 'lucide-react'
 import { AxisBlocks } from './AxisBar.jsx'
 import {
@@ -28,6 +25,20 @@ const BULLET_ICONS = {
   society: Users,
   power: Landmark,
   tech: Cpu,
+}
+
+function SectionHead({ index, title, hint }) {
+  return (
+    <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b-2 border-line pb-2">
+      <div className="flex items-baseline gap-2">
+        <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
+          {index}
+        </span>
+        <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink">{title}</h2>
+      </div>
+      {hint && <span className="text-[10px] uppercase tracking-[0.1em] text-muted">{hint}</span>}
+    </div>
+  )
 }
 
 export default function Results({
@@ -66,158 +77,232 @@ export default function Results({
   const shareUrl = `${window.location.origin}${window.location.pathname}#profile=${code}`
 
   return (
-    <div className="space-y-8 animate-fadeUp">
-      {/* Карточка главного результата */}
-      <section className="card overflow-hidden">
-        <div className="h-1.5 w-full bg-gradient-to-r from-poleA via-[#9CA3AF] to-poleB" />
-        <div className="p-6 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="chip">
-              <Sparkles className="h-3.5 w-3.5 text-poleA" />
-              {isGuest ? 'Загруженный профиль' : 'Ваш портрет по 20 осям'}
+    <div className="space-y-7 animate-fadeUp">
+      {/* Главный результат */}
+      <section className="border-2 border-line bg-surface">
+        <div className="flex h-2.5 w-full border-b-2 border-line">
+          <div className="h-full bg-poleA" style={{ width: '34%' }} />
+          <div className="h-full bg-poleB" style={{ width: '28%' }} />
+          <div className="h-full bg-accent" style={{ width: '22%' }} />
+          <div className="h-full bg-ink" style={{ width: '16%' }} />
+        </div>
+
+        <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="border-line p-5 sm:p-8 lg:border-r-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+                {isGuest ? 'Загруженный профиль' : 'Портрет по 20 осям'}
+              </span>
+              <span className="kicker">Код {code.slice(0, 6)}…{code.slice(-4)}</span>
             </div>
-            <span className="text-xs tabular-nums text-muted">Код: {code.slice(0, 8)}…{code.slice(-4)}</span>
-          </div>
 
-          <h1 className="mt-5 max-w-4xl text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-            {result.title}
-          </h1>
+            <h1 className="mt-5 max-w-3xl text-[27px] font-bold uppercase leading-[0.98] tracking-tightest text-ink sm:text-[42px]">
+              {result.title}
+            </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <div className="rounded-xl bg-poleA-pale px-4 py-2.5">
-              <div className="text-[11px] font-medium uppercase tracking-wide text-poleA-deep/80">
-                Ближайшая ветвь
+            <div className="mt-6 grid border-2 border-line sm:grid-cols-2">
+              <div className="border-line bg-poleA-tint p-3.5 sm:border-r-2">
+                <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-poleA-deep">
+                  Ближайшая ветвь
+                </div>
+                <div className="mt-1 flex items-baseline justify-between gap-2">
+                  <span className="text-[12px] font-bold uppercase leading-tight text-ink">
+                    {result.primary.ideology.title}
+                  </span>
+                  <span className="num text-2xl font-bold leading-none tabular-nums text-ink">
+                    {result.primary.match}%
+                  </span>
+                </div>
               </div>
-              <div className="text-sm font-semibold text-poleA-deep">
-                {result.primary.ideology.title} · {result.primary.match}%
+              <div className="border-line bg-poleB-tint p-3.5 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0">
+                <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-poleB-deep">
+                  Альтернатива
+                </div>
+                <div className="mt-1 flex items-baseline justify-between gap-2">
+                  <span className="text-[12px] font-bold uppercase leading-tight text-ink">
+                    {result.alternative.ideology.title}
+                  </span>
+                  <span className="num text-2xl font-bold leading-none tabular-nums text-ink">
+                    {result.alternative.match}%
+                  </span>
+                </div>
               </div>
             </div>
-            <div className="rounded-xl bg-canvas px-4 py-2.5">
-              <div className="text-[11px] font-medium uppercase tracking-wide text-muted">
-                Альтернатива
-              </div>
-              <div className="text-sm font-semibold text-ink">
-                {result.alternative.ideology.title} · {result.alternative.match}%
-              </div>
-            </div>
-          </div>
 
-          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
-            {result.primary.ideology.description} Совпадение рассчитано как евклидово расстояние
-            между вашим вектором из 20 осей и эталонными позициями — это не ярлык, а ближайшая точка
-            отсылки.
-          </p>
+            <p className="mt-4 max-w-2xl text-[12px] leading-relaxed text-muted">
+              {result.primary.ideology.description} Совпадение — это близость вашего вектора из 20
+              осей к эталонной позиции, а не ярлык.
+            </p>
 
-          <div className="mt-6">
-            <div className="label-kicker mb-3">Перевод на обычный язык</div>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {result.bullets.map((bullet) => {
-                const Icon = BULLET_ICONS[bullet.key]
-                return (
-                  <div key={bullet.key} className="flex gap-3 rounded-xl bg-canvas p-3.5">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-ink shadow-sm">
-                      <Icon className="h-4 w-4" strokeWidth={1.8} />
-                    </span>
-                    <div>
-                      <div className="text-xs font-semibold text-ink">{bullet.label}</div>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">{bullet.text}</p>
+            <div className="mt-6">
+              <div className="mb-2 flex items-center justify-between border-b-2 border-line pb-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink">
+                  Перевод на обычный язык
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.12em] text-muted">4 сферы</span>
+              </div>
+              <div className="grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2">
+                {result.bullets.map((bullet) => {
+                  const Icon = BULLET_ICONS[bullet.key]
+                  return (
+                    <div key={bullet.key} className="bg-surface p-3.5">
+                      <div className="flex items-center gap-1.5">
+                        <Icon className="h-3.5 w-3.5 text-poleA-deep" strokeWidth={2} />
+                        <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-ink">
+                          {bullet.label}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{bullet.text}</p>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-line pt-5">
-            <button type="button" onClick={onSandbox} className="btn-primary">
-              <SlidersHorizontal className="h-4 w-4" /> Открыть в симуляторе и покрутить оси
-            </button>
-            <button type="button" onClick={() => copyText(shareUrl, 'link')} className="btn-secondary">
-              {copied === 'link' ? <Check className="h-4 w-4 text-poleA" /> : <Share2 className="h-4 w-4" />}
-              {copied === 'link' ? 'Ссылка скопирована' : 'Поделиться ссылкой'}
-            </button>
-            <button type="button" onClick={() => copyText(code, 'code')} className="btn-secondary">
-              {copied === 'code' ? <Check className="h-4 w-4 text-poleA" /> : <Copy className="h-4 w-4" />}
-              {copied === 'code' ? 'Код скопирован' : 'Скопировать код профиля'}
-            </button>
+          {/* Сайдбар с действиями и графиком */}
+          <div className="flex flex-col">
+            <div className="grain mesh-amber relative flex min-h-[150px] flex-col justify-between p-5 text-[#12100e]">
+              <span className="relative z-[2] text-[9px] font-bold uppercase tracking-[0.2em] text-[#12100e]">
+                Индекс совпадения
+              </span>
+              <div className="relative z-[2] flex items-end justify-between">
+                <span className="num text-[54px] font-bold leading-none tracking-tightest">
+                  {result.primary.match}
+                </span>
+                <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.12em]">
+                  /100
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between gap-3 border-t-2 border-line p-4">
+              <div>
+                <div className="text-[9px] font-bold uppercase tracking-[0.16em] text-muted">
+                  Код профиля
+                </div>
+                <div className="mt-1 break-all font-mono text-[11px] leading-tight text-ink">{code}</div>
+              </div>
+              <div className="space-y-1.5">
+                <button type="button" onClick={onSandbox} className="btn-primary w-full">
+                  <SlidersHorizontal className="h-3.5 w-3.5" /> Открыть в симуляторе
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyText(shareUrl, 'link')}
+                  className="btn-secondary w-full"
+                >
+                  {copied === 'link' ? (
+                    <Check className="h-3.5 w-3.5 text-poleA-deep" />
+                  ) : (
+                    <Share2 className="h-3.5 w-3.5" />
+                  )}
+                  {copied === 'link' ? 'Ссылка скопирована' : 'Поделиться ссылкой'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyText(code, 'code')}
+                  className="btn-secondary w-full"
+                >
+                  {copied === 'code' ? (
+                    <Check className="h-3.5 w-3.5 text-poleA-deep" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                  {copied === 'code' ? 'Код скопирован' : 'Скопировать код профиля'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Блок 1: 20 шкал */}
+      {/* 01 — 20 шкал */}
       <section>
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <div className="label-kicker">Блок 1</div>
-            <h2 className="mt-0.5 flex items-center gap-2 text-xl font-semibold text-ink">
-              <Layers className="h-5 w-5 text-poleA" /> 20 шкал по 5 блокам
-            </h2>
-          </div>
-          <span className="text-xs text-muted">Нажмите на название оси, чтобы увидеть пояснение полюсов</span>
-        </div>
+        <SectionHead
+          index="01"
+          title="20 шкал по 5 блокам"
+          hint="нажмите на название оси для пояснения"
+        />
         <AxisBlocks axes={axes} />
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[9px] font-bold uppercase tracking-[0.12em] text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 bg-poleA" /> 0% — полюс А
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 bg-poleB" /> 100% — полюс Б
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Layers className="h-3 w-3" /> 5 блоков × 4 оси
+          </span>
+        </div>
       </section>
 
-      {/* Блок 2: Ожидание vs Реальность */}
-      <section className="card p-6 sm:p-8">
-        <div className="label-kicker">Блок 2</div>
-        <h2 className="mt-0.5 flex items-center gap-2 text-xl font-semibold text-ink">
-          <GitCompareArrows className="h-5 w-5 text-poleA" /> Ожидание vs Реальность
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted">
-          Слева — самооценка из первого шага (1–10), справа — то же значение, рассчитанное по
-          вашим ответам на вопросы. Выделены расхождения от 2,5 балла.
-        </p>
+      {/* 02 — Ожидание vs Реальность */}
+      <section>
+        <SectionHead index="02" title="Ожидание vs Реальность" hint="порог расхождения 2,5 балла" />
+        <div className="border-2 border-line bg-surface">
+          {isGuest ? (
+            <div className="p-5 text-[13px] leading-relaxed text-muted">
+              Для сравнения с самооценкой пройдите тест на этом устройстве — загруженный по коду
+              профиль содержит только 20 значений осей.
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-[1fr_auto_auto] border-b-2 border-line px-4 py-2 text-[9px] font-bold uppercase tracking-[0.14em] text-muted sm:grid-cols-[1.4fr_auto_auto_auto]">
+                <span>Сфера</span>
+                <span className="px-3 text-right">Самооценка</span>
+                <span className="px-3 text-right">По ответам</span>
+                <span className="hidden px-3 text-right sm:block">Разница</span>
+              </div>
 
-        {isGuest ? (
-          <div className="mt-5 rounded-xl bg-canvas p-4 text-sm text-muted">
-            Для сравнения с самооценкой пройдите тест на этом устройстве — загруженный по коду профиль
-            содержит только 20 значений осей.
-          </div>
-        ) : (
-          <>
-            <div className="mt-6 space-y-3">
               {gaps.map((gap) => (
                 <div
                   key={gap.sphere.id}
-                  className={`rounded-xl border p-4 ${
-                    gap.highlight
-                      ? 'border-poleB/35 bg-poleB-pale/70'
-                      : 'border-line bg-white'
+                  className={`border-b-2 border-line last:border-b-0 ${
+                    gap.highlight ? 'bg-poleB-tint' : ''
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="grid grid-cols-[1fr_auto_auto] items-center px-4 py-3 sm:grid-cols-[1.4fr_auto_auto_auto]">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-ink">{gap.sphere.title}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink">
+                        {gap.sphere.title}
+                      </span>
                       {gap.highlight && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-poleB-deep">
-                          <AlertTriangle className="h-3 w-3" /> расхождение {Math.abs(gap.diff)} б.
-                        </span>
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-poleB-deep" />
                       )}
                     </div>
-                    <div className="flex items-center gap-3 text-xs tabular-nums">
-                      <span className="text-muted">
-                        самооценка <strong className="text-ink">{gap.self}/10</strong>
-                      </span>
-                      <span className="text-muted/40">→</span>
-                      <span className="text-muted">
-                        по ответам <strong className="text-ink">{gap.real}/10</strong>
-                      </span>
-                    </div>
+                    <span className="num px-3 text-right text-[12px] font-bold tabular-nums text-ink">
+                      {gap.self}/10
+                    </span>
+                    <span className="num px-3 text-right text-[12px] font-bold tabular-nums text-ink">
+                      {gap.real}/10
+                    </span>
+                    <span
+                      className={`num hidden px-3 text-right text-[12px] font-bold tabular-nums sm:block ${
+                        gap.highlight ? 'text-poleB-deep' : 'text-muted'
+                      }`}
+                    >
+                      {gap.diff > 0 ? `+${gap.diff}` : gap.diff}
+                    </span>
                   </div>
 
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-1 px-4 pb-3 sm:grid-cols-2 sm:gap-3">
                     <div>
-                      <div className="mb-1 text-[10px] uppercase tracking-wide text-muted">Самооценка</div>
-                      <div className="h-2 overflow-hidden rounded-full bg-line">
-                        <div className="h-full rounded-full bg-ink/70" style={{ width: `${gap.self * 10}%` }} />
+                      <div className="mb-1 flex justify-between text-[8px] font-bold uppercase tracking-[0.12em] text-muted">
+                        <span>я о себе</span>
+                      </div>
+                      <div className="flex h-2.5 border-2 border-line bg-surface">
+                        <div className="h-full bg-ink" style={{ width: `${gap.self * 10}%` }} />
                       </div>
                     </div>
                     <div>
-                      <div className="mb-1 text-[10px] uppercase tracking-wide text-muted">По ответам</div>
-                      <div className="h-2 overflow-hidden rounded-full bg-line">
+                      <div className="mb-1 flex justify-between text-[8px] font-bold uppercase tracking-[0.12em] text-muted">
+                        <span>ответы</span>
+                      </div>
+                      <div className="flex h-2.5 border-2 border-line bg-surface">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-poleA to-poleB"
+                          className={`h-full ${gap.highlight ? 'bg-poleB' : 'bg-poleA'}`}
                           style={{ width: `${gap.real * 10}%` }}
                         />
                       </div>
@@ -225,99 +310,105 @@ export default function Results({
                   </div>
 
                   {gap.highlight && (
-                    <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-poleB-deep">
-                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                      <span>{gap.explanation}</span>
-                    </p>
+                    <div className="border-t-2 border-line/40 px-4 py-2.5 text-[12px] leading-relaxed text-ink">
+                      {gap.explanation}
+                    </div>
                   )}
                 </div>
               ))}
-            </div>
-            <p className="mt-4 text-xs text-muted">
-              {highlightedGaps.length === 0
-                ? 'Заметных расхождений между самооценкой и ответами нет.'
-                : `Заметных расхождений: ${highlightedGaps.length} из 5 сфер.`}
-            </p>
-          </>
-        )}
+
+              <div className="border-t-2 border-line px-4 py-2.5 text-[10px] uppercase tracking-[0.1em] text-muted">
+                {highlightedGaps.length === 0
+                  ? 'Заметных расхождений между самооценкой и ответами нет'
+                  : `Заметных расхождений: ${highlightedGaps.length} из 5 сфер`}
+              </div>
+            </>
+          )}
+        </div>
       </section>
 
-      {/* Блок 3: Матрица концептов */}
-      <section className="card p-6 sm:p-8">
-        <div className="label-kicker">Блок 3</div>
-        <h2 className="mt-0.5 flex items-center gap-2 text-xl font-semibold text-ink">
-          <GitCompareArrows className="h-5 w-5 text-poleA" /> Матрица концептов и диссонансы
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-muted">
-          Ваша оценка термина сравнивается с позицией, которая следует из ответов на связанные оси.
-          Мягко подсвечены расхождения от 2,5 балла — это не ошибка, а повод посмотреть на свою
-          карту внимательнее.
-        </p>
-
-        {isGuest ? (
-          <div className="mt-5 rounded-xl bg-canvas p-4 text-sm text-muted">
-            Оценки терминов хранятся на устройстве и не передаются в коде профиля.
-          </div>
-        ) : (
-          <>
-            <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {concepts.map((item) => (
-                <div
-                  key={item.concept.id}
-                  className={`rounded-xl border p-3 text-xs ${
-                    item.dissonance
-                      ? 'border-poleB/40 bg-poleB-pale'
-                      : item.unknown
-                        ? 'border-dashed border-line bg-canvas/60 text-muted'
-                        : 'border-line bg-white'
-                  }`}
-                >
-                  <div className="font-semibold text-ink">{item.concept.term}</div>
-                  <div className="mt-1.5 flex items-center justify-between tabular-nums text-muted">
-                    {item.unknown ? (
-                      <span>Незнакомый термин</span>
-                    ) : (
-                      <>
-                        <span>оценка <strong className="text-ink">{item.rating}/10</strong></span>
-                        <span>по осям <strong className="text-ink">{item.implied}/10</strong></span>
-                      </>
-                    )}
-                  </div>
-                </div>
-              ))}
+      {/* 03 — Матрица концептов */}
+      <section>
+        <SectionHead index="03" title="Матрица концептов" hint="когнитивные диссонансы" />
+        <div className="border-2 border-line bg-surface">
+          {isGuest ? (
+            <div className="p-5 text-[13px] leading-relaxed text-muted">
+              Оценки терминов хранятся на устройстве и не передаются в коде профиля.
             </div>
-
-            <div className="mt-6">
-              <h3 className="text-sm font-semibold text-ink">
-                {dissonances.length > 0
-                  ? `Обнаружено расхождений: ${dissonances.length}`
-                  : 'Явных противоречий не найдено'}
-              </h3>
-              {dissonances.length > 0 ? (
-                <div className="mt-3 space-y-2.5">
-                  {dissonances.map((item) => (
-                    <div
-                      key={item.concept.id}
-                      className="flex gap-3 rounded-xl border border-poleB/25 bg-poleB-pale/70 p-3.5"
-                    >
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-poleB-deep">
-                        <AlertTriangle className="h-4 w-4" />
+          ) : (
+            <>
+              <div className="grid gap-[2px] border-b-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                {concepts.map((item) => (
+                  <div
+                    key={item.concept.id}
+                    className={`p-3 ${item.dissonance ? 'bg-poleB-tint' : 'bg-surface'}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.04em] text-ink">
+                        {item.concept.term}
                       </span>
-                      <p className="text-xs leading-relaxed text-ink">{item.explanation}</p>
+                      {item.dissonance && (
+                        <AlertTriangle className="h-3 w-3 shrink-0 text-poleB-deep" />
+                      )}
                     </div>
-                  ))}
+                    <div className="num mt-1.5 flex items-center justify-between text-[10px] tabular-nums text-muted">
+                      {item.unknown ? (
+                        <span className="uppercase tracking-[0.06em]">незнаком</span>
+                      ) : (
+                        <>
+                          <span>
+                            оценка <strong className="text-ink">{item.rating}</strong>
+                          </span>
+                          <span>
+                            оси <strong className="text-ink">{item.implied}</strong>
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="p-4">
+                <div className="flex items-center justify-between border-b-2 border-line pb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+                    {dissonances.length > 0
+                      ? `Расхождений: ${dissonances.length}`
+                      : 'Расхождений нет'}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-[0.1em] text-muted">
+                    порог 2,5 балла
+                  </span>
                 </div>
-              ) : (
-                <p className="mt-2 text-xs text-muted">
-                  Оценки понятий согласованы с вашими ответами на вопросы.
-                </p>
-              )}
-            </div>
-          </>
-        )}
+
+                {dissonances.length > 0 ? (
+                  <div className="mt-2.5 space-y-0 border-2 border-line">
+                    {dissonances.map((item, index) => (
+                      <div
+                        key={item.concept.id}
+                        className={`flex gap-2.5 bg-poleB-tint/60 p-3 ${
+                          index < dissonances.length - 1 ? 'border-b-2 border-line' : ''
+                        }`}
+                      >
+                        <span className="num text-[10px] font-bold tabular-nums text-poleB-deep">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <p className="text-[12px] leading-relaxed text-ink">{item.explanation}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
+                    Оценки понятий согласованы с вашими ответами на вопросы.
+                  </p>
+                )}
+              </div>
+            </>
+          )}
+        </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-line pt-4">
         <button type="button" onClick={onSandbox} className="btn-secondary">
           <SlidersHorizontal className="h-4 w-4" /> Покрутить оси вручную
         </button>
