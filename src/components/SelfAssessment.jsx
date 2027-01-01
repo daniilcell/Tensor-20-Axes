@@ -13,12 +13,12 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-6 sm:p-8 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 Шаг 1 / 3
               </span>
               <span className="kicker">До теста</span>
             </div>
-            <h1 className="mt-5 max-w-xl text-[32px] font-bold uppercase leading-[0.94] tracking-tightest text-ink sm:text-[44px]">
+            <h1 className="mt-5 max-w-xl text-[30px] font-bold leading-tight tracking-tight text-ink sm:text-[40px]">
               Кто я,
               <br />
               по моему мнению?
@@ -58,7 +58,7 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                   <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 border-line text-[10px] font-bold tabular-nums text-ink">
                     {index + 1}
                   </span>
-                  <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink">
+                  <h2 className="text-[15px] font-semibold text-ink">
                     {sphere.title}
                   </h2>
                 </div>
@@ -90,7 +90,7 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                       className={`num h-6 border-line text-[10px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
                         n === value
                           ? 'bg-ink text-paper'
-                          : 'bg-surface text-muted hover:bg-accent hover:text-[#12100e]'
+                          : 'bg-surface text-muted hover:bg-accent hover:text-ink'
                       }`}
                     >
                       {n}

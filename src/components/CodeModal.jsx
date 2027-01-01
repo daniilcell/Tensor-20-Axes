@@ -44,7 +44,7 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#12100e]/75 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1814]/70 p-4 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -58,8 +58,8 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 text-ink" strokeWidth={2} />
             <div>
-              <h2 className="text-[12px] font-bold uppercase tracking-[0.1em] text-ink">Код профиля</h2>
-              <p className="text-[9px] uppercase tracking-[0.12em] text-muted">20 осей в строке</p>
+              <h2 className="text-[13px] font-semibold text-ink">Код профиля</h2>
+              <p className="text-[10px] text-muted">20 осей в строке</p>
             </div>
           </div>
           <button
@@ -73,7 +73,7 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
         </div>
 
         <div className="border-b-2 border-line p-4">
-          <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
             Ваш текущий код
           </div>
           <div className="mt-1.5 break-all border-2 border-line bg-paper p-2.5 font-mono text-[10px] leading-relaxed text-ink">
@@ -110,7 +110,7 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
         <form onSubmit={load} className="p-4">
           <label
             htmlFor="profile-input"
-            className="text-[9px] font-bold uppercase tracking-[0.16em] text-muted"
+            className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted"
           >
             Открыть профиль по коду или ссылке
           </label>

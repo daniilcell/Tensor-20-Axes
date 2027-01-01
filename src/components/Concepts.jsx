@@ -16,12 +16,12 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
         <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 Шаг 3 / 3
               </span>
               <span className="kicker">16 понятий</span>
             </div>
-            <h1 className="mt-4 text-[26px] font-bold uppercase leading-[0.95] tracking-tightest text-ink sm:text-[36px]">
+            <h1 className="mt-4 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
               Отношение
               <br />
               к концептам
@@ -34,19 +34,19 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
 
           <div className="grain mesh-teal relative flex min-h-[180px] flex-col justify-between p-5 sm:p-6">
             <div className="relative z-[2] flex items-start justify-between gap-2">
-              <span className="bg-[#12100e] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d6f05c]">
+              <span className="bg-[#241f18] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E4DED1]">
                 Оценено
               </span>
-              <span className="num bg-[#12100e] px-2 py-1 text-[10px] font-bold tabular-nums text-[#f5f2ea]">
+              <span className="num bg-[#241f18] px-2 py-1 text-[10px] font-semibold tabular-nums text-[#E4DED1]">
                 {String(filled).padStart(2, '0')}/{CONCEPTS.length}
               </span>
             </div>
-            <div className="relative z-[2] mt-8 w-fit space-y-1.5 bg-[#12100e] p-2.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#f5f2ea]">
+            <div className="relative z-[2] mt-8 w-fit space-y-1.5 bg-[#241f18] p-2.5 text-[10px] text-[#E4DED1]">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 border-2 border-[#f5f2ea]" /> 1 — резко против
+                <span className="h-3 w-3 border-2 border-[#E4DED1]" /> 1 — резко против
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 border-2 border-[#f5f2ea] bg-[#f5f2ea]" /> 10 — поддерживаю
+                <span className="h-3 w-3 border-2 border-[#E4DED1] bg-[#E4DED1]" /> 10 — поддерживаю
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                   <span className="num mt-0.5 bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="text-[13px] font-bold uppercase leading-tight tracking-[0.05em] text-ink">
+                  <h2 className="text-[14px] font-semibold leading-tight text-ink">
                     {concept.term}
                   </h2>
                 </div>
@@ -108,7 +108,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                       className={`num h-5 border-line text-[9px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
                         !unknown && n === value
                           ? 'bg-ink text-paper'
-                          : 'bg-surface text-muted hover:bg-accent hover:text-[#12100e]'
+                          : 'bg-surface text-muted hover:bg-accent hover:text-ink'
                       }`}
                     >
                       {n}
@@ -121,7 +121,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                 type="button"
                 onClick={() => setEntry(concept.id, { unknown: !unknown })}
                 aria-pressed={unknown}
-                className="mt-2.5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+                className="mt-2.5 inline-flex items-center gap-2 text-[11px] text-muted transition-colors hover:text-ink"
               >
                 <span
                   className={`flex h-3.5 w-3.5 items-center justify-center border-2 border-line ${

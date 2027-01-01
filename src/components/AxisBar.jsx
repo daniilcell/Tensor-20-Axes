@@ -16,10 +16,10 @@ export function AxisBar({ axis, value, compact = false }) {
           className="group flex items-start gap-1.5 text-left"
           aria-expanded={open}
         >
-          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-line text-ink transition-colors group-hover:bg-accent group-hover:text-[#12100e]">
+          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-line text-ink transition-colors group-hover:bg-accent group-hover:text-ink">
             {open ? <Minus className="h-2.5 w-2.5" strokeWidth={3} /> : <Plus className="h-2.5 w-2.5" strokeWidth={3} />}
           </span>
-          <span className={`font-bold uppercase leading-tight tracking-[0.04em] text-ink ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
+          <span className={`font-semibold leading-tight text-ink ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
             <span className="num mr-1 text-muted">{String(axis.id).padStart(2, '0')}</span>
             {axis.name}
           </span>
@@ -41,7 +41,7 @@ export function AxisBar({ axis, value, compact = false }) {
       </div>
 
       {!compact && (
-        <div className="mt-1 flex items-start justify-between gap-2 text-[9px] font-bold uppercase leading-tight tracking-[0.04em] text-muted">
+        <div className="mt-1 flex items-start justify-between gap-2 text-[9px] font-medium leading-tight text-muted">
           <span className="max-w-[47%] text-poleA-deep/90">{axis.poleA.label}</span>
           <span className="max-w-[47%] text-right text-poleB-deep/90">{axis.poleB.label}</span>
         </div>
@@ -49,16 +49,16 @@ export function AxisBar({ axis, value, compact = false }) {
 
       {open && (
         <div className="mt-2 border-2 border-line bg-paper p-3 animate-fadeUp">
-          <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink">{axis.note}</div>
+          <div className="text-[11px] font-semibold text-ink">{axis.note}</div>
           <div className="mt-2 grid gap-0 border-2 border-line sm:grid-cols-2">
             <div className="border-line bg-poleA-tint p-2.5 sm:border-r-2">
-              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-poleA-deep">
+              <div className="text-[9px] font-semibold text-poleA-deep">
                 0% · {axis.poleA.label}
               </div>
               <div className="mt-1 text-[10px] leading-snug text-ink">{axis.poleA.description}</div>
             </div>
             <div className="border-line bg-poleB-tint p-2.5 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0">
-              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-poleB-deep">
+              <div className="text-[9px] font-semibold text-poleB-deep">
                 100% · {axis.poleB.label}
               </div>
               <div className="mt-1 text-[10px] leading-snug text-ink">{axis.poleB.description}</div>
@@ -83,9 +83,9 @@ export function AxisBlocks({ axes, compact = false }) {
               <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
                 {String(block.id).padStart(2, '0')}
               </span>
-              <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink">{block.title}</h3>
+              <h3 className="text-[13px] font-semibold text-ink">{block.title}</h3>
             </div>
-            <span className="hidden max-w-[45%] text-right text-[9px] uppercase leading-tight tracking-[0.06em] text-muted sm:block">
+            <span className="hidden max-w-[45%] text-right text-[9px] leading-tight text-muted sm:block">
               {block.subtitle}
             </span>
           </div>
