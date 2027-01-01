@@ -1,15 +1,19 @@
-import React from 'react'
-import { ArrowRight, ArrowLeft, RotateCcw } from 'lucide-react'
-import { SELF_SPHERES } from '../data/axes.js'
+import React from "react";
+import { ArrowRight, ArrowLeft, RotateCcw } from "lucide-react";
+import { SELF_SPHERES } from "../data/axes.js";
+import Spectrum from "./Spectrum.jsx";
+import { toneAt } from "./tones.js";
 
-const TRACK = 'linear-gradient(90deg, rgb(var(--pole-a)) 0 50%, rgb(var(--pole-b)) 50% 100%)'
+const TRACK =
+  "linear-gradient(90deg, rgb(var(--pole-a)) 0 50%, rgb(var(--pole-b)) 50% 100%)";
 
 export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
-  const setRating = (id, value) => onChange({ ...ratings, [id]: value })
+  const setRating = (id, value) => onChange({ ...ratings, [id]: value });
 
   return (
     <div className="space-y-6 animate-fadeUp">
-      <div className="border-2 border-line">
+      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+        <Spectrum />
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-6 sm:p-8 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -24,8 +28,9 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
               по моему мнению?
             </h1>
             <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
-              Оцените свои взгляды до начала теста. Здесь нет верных ответов: потом мы сравним эту
-              самооценку с тем, что покажут ваши ответы на вопросы.
+              Оцените свои взгляды до начала теста. Здесь нет верных ответов:
+              потом мы сравним эту самооценку с тем, что покажут ваши ответы на
+              вопросы.
             </p>
           </div>
 
@@ -47,7 +52,7 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
 
       <div className="border-2 border-line">
         {SELF_SPHERES.map((sphere, index) => {
-          const value = ratings[sphere.id] ?? 5
+          const value = ratings[sphere.id] ?? 5;
           return (
             <div
               key={sphere.id}
@@ -55,7 +60,9 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 border-line text-[10px] font-bold tabular-nums text-ink">
+                  <span
+                    className={`num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 border-line text-[10px] font-bold tabular-nums ${toneAt(index)}`}
+                  >
                     {index + 1}
                   </span>
                   <h2 className="text-[15px] font-semibold text-ink">
@@ -63,7 +70,9 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                   </h2>
                 </div>
                 <div className="flex items-baseline gap-1 border-2 border-line px-2 py-1">
-                  <span className="num text-lg font-bold leading-none tabular-nums text-ink">{value}</span>
+                  <span className="num text-lg font-bold leading-none tabular-nums text-ink">
+                    {value}
+                  </span>
                   <span className="text-[10px] font-bold text-muted">/10</span>
                 </div>
               </div>
@@ -89,8 +98,8 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                       aria-label={`${sphere.title}: ${n}`}
                       className={`num h-6 border-line text-[10px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
                         n === value
-                          ? 'bg-ink text-paper'
-                          : 'bg-surface text-muted hover:bg-accent hover:text-ink'
+                          ? "bg-ink text-paper"
+                          : "bg-surface text-muted hover:bg-accent hover:text-ink"
                       }`}
                     >
                       {n}
@@ -104,17 +113,21 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                   <div className="num text-[10px] font-bold uppercase tracking-[0.14em] text-poleA-deep">
                     1 · Левый край
                   </div>
-                  <div className="mt-1 text-[11px] leading-snug text-ink">{sphere.low}</div>
+                  <div className="mt-1 text-[11px] leading-snug text-ink">
+                    {sphere.low}
+                  </div>
                 </div>
                 <div className="border-line bg-poleB-tint p-3 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0">
                   <div className="num text-[10px] font-bold uppercase tracking-[0.14em] text-poleB-deep">
                     10 · Правый край
                   </div>
-                  <div className="mt-1 text-[11px] leading-snug text-ink">{sphere.high}</div>
+                  <div className="mt-1 text-[11px] leading-snug text-ink">
+                    {sphere.high}
+                  </div>
                 </div>
               </div>
             </div>
-          )
+          );
         })}
       </div>
 
@@ -125,7 +138,9 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => onChange(Object.fromEntries(SELF_SPHERES.map((s) => [s.id, 5])))}
+            onClick={() =>
+              onChange(Object.fromEntries(SELF_SPHERES.map((s) => [s.id, 5])))
+            }
             className="btn-secondary"
           >
             <RotateCcw className="h-3.5 w-3.5" /> По 5/10
@@ -136,5 +151,5 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

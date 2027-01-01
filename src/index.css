@@ -1,28 +1,26 @@
 /* ------------------------------------------------------------------ */
 /*  Шрифты                                                             */
-/*  NKDuy Mono (SIL OFL 1.1) — цифры, коды, служебные подписи.         */
-/*  Основной текстовый шрифт — системный гротеск: файл дисплейного     */
-/*  шрифта подключите по образцу ниже и поменяйте --font-app.          */
+/*  NKDuy Mono (SIL OFL 1.1) — весь интерфейс.                         */
 /* ------------------------------------------------------------------ */
 @font-face {
-  font-family: 'NKDuy Mono';
-  src: url('./assets/fonts/nkduy-mono-regular.woff2') format('woff2');
+  font-family: "NKDuy Mono";
+  src: url("./assets/fonts/nkduy-mono-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'NKDuy Mono';
-  src: url('./assets/fonts/nkduy-mono-medium.woff2') format('woff2');
+  font-family: "NKDuy Mono";
+  src: url("./assets/fonts/nkduy-mono-medium.woff2") format("woff2");
   font-weight: 500 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'NKDuy Mono';
-  src: url('./assets/fonts/nkduy-mono-bold.woff2') format('woff2');
+  font-family: "NKDuy Mono";
+  src: url("./assets/fonts/nkduy-mono-bold.woff2") format("woff2");
   font-weight: 700 800;
   font-style: normal;
   font-display: swap;
@@ -33,16 +31,17 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Палитра: швейцарский плоский стиль, мягкий контраст, тёплая бумага  */
-/*  Две основные краски (Deep Teal / Warm Amber) + нейтральный графит.  */
+/*  Палитра: тёплая бумага, мягкий контраст, две данные краски         */
+/*  (Deep Teal / Warm Amber) + глубокий фиолетовый как графический      */
+/*  акцент. Текст — графит, не чёрный.                                 */
 /* ------------------------------------------------------------------ */
 @layer base {
   :root {
-    --paper: 228 222 209; /* #E4DED1 — тёплая бумага, не белый */
+    --paper: 228 222 209; /* #E4DED1 */
     --surface: 239 234 223; /* #EFEADF */
-    --ink: 46 42 36; /* #2E2A24 — графит вместо чёрного */
+    --ink: 46 42 36; /* #2E2A24 */
     --muted: 101 94 83; /* #655E53 */
-    --line: 88 81 69; /* #585145 — линия мягче текста */
+    --line: 88 81 69; /* #585145 */
 
     --pole-a: 21 124 117; /* приглушённый Deep Teal */
     --pole-a-deep: 18 100 94;
@@ -52,14 +51,18 @@
     --pole-b-deep: 130 82 15;
     --pole-b-tint: 231 214 186;
 
-    --accent: 210 203 189; /* нейтральный тёплый серый (без третьего цвета) */
-    --grain: 0.26;
+    --violet: 91 69 184; /* #5B45B8 — только графика, не оси */
+    --violet-on: 240 235 224;
+    --violet-tint: 220 212 245;
+
+    --accent: 210 203 189; /* нейтральный тёплый серый */
+    --grain: 0.42;
   }
 
   .dark {
     --paper: 26 24 20; /* #1A1814 */
     --surface: 37 34 29; /* #25221D */
-    --ink: 224 217 204; /* #E0D9CC — не чисто белый */
+    --ink: 224 217 204; /* #E0D9CC */
     --muted: 160 152 138;
     --line: 148 139 124;
 
@@ -71,8 +74,12 @@
     --pole-b-deep: 231 186 126;
     --pole-b-tint: 62 46 25;
 
+    --violet: 167 139 250;
+    --violet-on: 26 24 20;
+    --violet-tint: 51 40 79;
+
     --accent: 60 55 46;
-    --grain: 0.18;
+    --grain: 0.3;
   }
 
   html {
@@ -84,7 +91,9 @@
     background-color: rgb(var(--paper));
     color: rgb(var(--ink));
     font-family: var(--font-app);
-    font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1;
+    font-feature-settings:
+      "kern" 1,
+      "liga" 1;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -108,18 +117,19 @@
 
 /* Стек шрифтов задаётся переменными, чтобы подключить файл в одном месте */
 :root {
-  --font-app: 'Helvetica Neue', Helvetica, Inter, 'Nimbus Sans', Arial, 'Liberation Sans', sans-serif;
-  --font-mono: 'NKDuy Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-app: "NKDuy Mono", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "NKDuy Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 @layer components {
-  /* Жёсткие блоки вместо карточек с тенями */
+  /* Полупрозрачные «стеклянные» блоки вместо плоских карточек */
   .card {
-    @apply border-2 border-line bg-surface;
+    @apply border-2 border-line bg-surface/70 backdrop-blur-xl;
   }
 
   .card-ink {
-    @apply border-2 border-line bg-ink text-paper;
+    @apply border-2 border-line bg-ink/90 text-paper backdrop-blur-xl;
   }
 
   .label-kicker {
@@ -135,30 +145,30 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[13px] font-semibold text-paper transition-colors duration-150 hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[12px] font-semibold text-paper transition-colors duration-150 hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-transparent px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-surface/60 px-4 py-2.5 text-[12px] font-semibold text-ink backdrop-blur-md transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-1.5 px-1 py-2 text-[12px] font-semibold text-muted underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
+    @apply inline-flex items-center justify-center gap-1.5 px-1 py-2 text-[11px] font-semibold text-muted underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
   }
 
   .num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
+    font-feature-settings: "tnum" 1;
   }
 
   .field {
-    @apply w-full border-2 border-line bg-surface px-3 py-2.5 font-mono text-xs text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-ink;
+    @apply w-full border-2 border-line bg-surface/70 px-3 py-2.5 font-mono text-xs text-ink outline-none backdrop-blur-md transition-colors placeholder:text-muted/70 focus:border-ink;
   }
 }
 
 /* ------------------------------------------------------------------ */
-/*  Зерно поверх плоских цветов                                        */
+/*  Зерно                                                              */
 /* ------------------------------------------------------------------ */
 .grain {
   position: relative;
@@ -166,7 +176,7 @@
 }
 
 .grain::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -181,20 +191,101 @@
   mix-blend-mode: screen;
 }
 
-/* Плоские «шумные» градиенты: только две краски + нейтраль.
-   Цвета фиксированные, текст внутри — на контрастных плашках. */
+/* Плотное зерно поверх всей страницы */
+.page-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+}
+
+.dark .page-grain {
+  mix-blend-mode: screen;
+  opacity: 0.14;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Сильно размытые цветовые поля на фоне                              */
+/* ------------------------------------------------------------------ */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora__blob {
+  position: absolute;
+  display: block;
+  filter: blur(120px) saturate(1.2);
+  opacity: 0.75;
+  will-change: transform;
+}
+
+.dark .aurora__blob {
+  opacity: 0.45;
+}
+
+.aurora__blob--teal {
+  width: 52vw;
+  height: 52vw;
+  left: -12vw;
+  top: -14vw;
+  background: rgb(var(--pole-a) / 0.85);
+}
+
+.aurora__blob--amber {
+  width: 44vw;
+  height: 44vw;
+  right: -10vw;
+  top: 22vh;
+  background: rgb(var(--pole-b) / 0.8);
+}
+
+.aurora__blob--violet {
+  width: 50vw;
+  height: 50vw;
+  left: 26vw;
+  bottom: -18vw;
+  background: rgb(var(--violet) / 0.75);
+}
+
+/* Плоские «шумные» градиенты: две данные краски + фиолетовый акцент */
 .mesh-teal {
   background-color: #1a7f78;
   background-image:
-    radial-gradient(circle at 82% 14%, rgb(228 222 209 / 0.85) 0 18%, transparent 19%),
+    radial-gradient(
+      circle at 82% 14%,
+      rgb(228 222 209 / 0.85) 0 18%,
+      transparent 19%
+    ),
+    radial-gradient(circle at 18% 82%, #5b45b8 0 16%, transparent 17%),
     linear-gradient(122deg, transparent 0 62%, rgb(26 24 20 / 0.9) 62% 100%);
 }
 
 .mesh-amber {
   background-color: #bd8a44;
   background-image:
-    radial-gradient(circle at 18% 80%, rgb(26 24 20 / 0.9) 0 22%, transparent 23%),
+    radial-gradient(
+      circle at 18% 80%,
+      rgb(26 24 20 / 0.9) 0 22%,
+      transparent 23%
+    ),
+    radial-gradient(circle at 82% 22%, #5b45b8 0 15%, transparent 16%),
     linear-gradient(120deg, rgb(228 222 209 / 0.7) 0 22%, transparent 22% 100%);
+}
+
+.mesh-violet {
+  background-color: #5b45b8;
+  background-image:
+    radial-gradient(circle at 80% 24%, #bd8a44 0 20%, transparent 21%),
+    radial-gradient(circle at 16% 76%, #1a7f78 0 18%, transparent 19%),
+    linear-gradient(180deg, transparent 0 70%, rgb(26 24 20 / 0.85) 70% 100%);
 }
 
 .mesh-gray {
@@ -206,11 +297,44 @@
 }
 
 .mesh-paper {
-  background-color: rgb(var(--surface));
+  background-color: rgb(var(--surface) / 0.6);
   background-image:
-    repeating-linear-gradient(90deg, rgb(var(--line) / 0.14) 0 1px, transparent 1px 40px),
-    radial-gradient(circle at 92% 92%, rgb(var(--pole-a) / 0.85) 0 14%, transparent 15%),
-    radial-gradient(circle at 6% 96%, rgb(var(--pole-b) / 0.8) 0 9%, transparent 10%);
+    repeating-linear-gradient(
+      90deg,
+      rgb(var(--line) / 0.14) 0 1px,
+      transparent 1px 40px
+    ),
+    radial-gradient(
+      circle at 92% 92%,
+      rgb(var(--pole-a) / 0.9) 0 14%,
+      transparent 15%
+    ),
+    radial-gradient(
+      circle at 6% 96%,
+      rgb(var(--pole-b) / 0.85) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(
+      circle at 74% 8%,
+      rgb(var(--violet) / 0.55) 0 11%,
+      transparent 12%
+    );
+}
+
+/* Размытые цветные пятна внутри графических блоков */
+.blur-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blur-field span {
+  position: absolute;
+  display: block;
+  filter: blur(70px);
+  opacity: 0.85;
 }
 
 /* Графические фигуры */
@@ -223,7 +347,10 @@
 }
 
 .dots {
-  background-image: radial-gradient(rgb(var(--ink) / 0.4) 1.4px, transparent 1.5px);
+  background-image: radial-gradient(
+    rgb(var(--ink) / 0.4) 1.4px,
+    transparent 1.5px
+  );
   background-size: 10px 10px;
 }
 
@@ -238,7 +365,7 @@
 /* ------------------------------------------------------------------ */
 /*  Ползунки — плоские, с квадратным бегунком                          */
 /* ------------------------------------------------------------------ */
-input[type='range'] {
+input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -249,7 +376,7 @@ input[type='range'] {
   background-color: rgb(var(--surface));
 }
 
-input[type='range']::-webkit-slider-thumb {
+input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 16px;
@@ -259,22 +386,22 @@ input[type='range']::-webkit-slider-thumb {
   transition: transform 0.12s ease;
 }
 
-input[type='range']::-webkit-slider-thumb:hover {
+input[type="range"]::-webkit-slider-thumb:hover {
   transform: scaleX(1.15);
 }
 
-input[type='range']::-moz-range-thumb {
+input[type="range"]::-moz-range-thumb {
   width: 14px;
   height: 22px;
   background: rgb(var(--surface));
   border: 2px solid rgb(var(--line));
 }
 
-input[type='range']::-moz-range-track {
+input[type="range"]::-moz-range-track {
   background: transparent;
 }
 
-input[type='range']:focus-visible {
+input[type="range"]:focus-visible {
   outline: 2px solid rgb(var(--ink));
   outline-offset: 3px;
 }

@@ -1,18 +1,23 @@
-import React from 'react'
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
-import { CONCEPTS } from '../data/concepts.js'
+import React from "react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { CONCEPTS } from "../data/concepts.js";
+import Spectrum from "./Spectrum.jsx";
+import { toneAt } from "./tones.js";
 
-const TRACK = 'linear-gradient(90deg, rgb(var(--pole-a)) 0 50%, rgb(var(--pole-b)) 50% 100%)'
+const TRACK =
+  "linear-gradient(90deg, rgb(var(--pole-a)) 0 50%, rgb(var(--pole-b)) 50% 100%)";
 
 export default function Concepts({ ratings, onChange, onBack, onFinish }) {
-  const setEntry = (id, patch) => onChange({ ...ratings, [id]: { ...ratings[id], ...patch } })
+  const setEntry = (id, patch) =>
+    onChange({ ...ratings, [id]: { ...ratings[id], ...patch } });
   const filled = CONCEPTS.filter(
-    (c) => ratings[c.id]?.unknown || typeof ratings[c.id]?.rating === 'number'
-  ).length
+    (c) => ratings[c.id]?.unknown || typeof ratings[c.id]?.rating === "number",
+  ).length;
 
   return (
     <div className="space-y-5 animate-fadeUp">
-      <div className="border-2 border-line">
+      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+        <Spectrum />
         <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -23,12 +28,12 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
             </div>
             <h1 className="mt-4 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
               Отношение
-              <br />
-              к концептам
+              <br />к концептам
             </h1>
             <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-muted">
-              Перед каждым понятием — простое определение без оценок. Поставьте оценку от 1 до 10
-              или отметьте «Незнакомый термин». Позже мы сравним эти оценки с вашими ответами.
+              Перед каждым понятием — простое определение без оценок. Поставьте
+              оценку от 1 до 10 или отметьте «Незнакомый термин». Позже мы
+              сравним эти оценки с вашими ответами.
             </p>
           </div>
 
@@ -38,15 +43,17 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                 Оценено
               </span>
               <span className="num bg-[#241f18] px-2 py-1 text-[10px] font-semibold tabular-nums text-[#E4DED1]">
-                {String(filled).padStart(2, '0')}/{CONCEPTS.length}
+                {String(filled).padStart(2, "0")}/{CONCEPTS.length}
               </span>
             </div>
             <div className="relative z-[2] mt-8 w-fit space-y-1.5 bg-[#241f18] p-2.5 text-[10px] text-[#E4DED1]">
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 border-2 border-[#E4DED1]" /> 1 — резко против
+                <span className="h-3 w-3 border-2 border-[#E4DED1]" /> 1 — резко
+                против
               </div>
               <div className="flex items-center gap-2">
-                <span className="h-3 w-3 border-2 border-[#E4DED1] bg-[#E4DED1]" /> 10 — поддерживаю
+                <span className="h-3 w-3 border-2 border-[#E4DED1] bg-[#E4DED1]" />{" "}
+                10 — поддерживаю
               </div>
             </div>
           </div>
@@ -55,18 +62,17 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
 
       <div className="grid gap-[2px] border-2 border-line bg-line lg:grid-cols-2">
         {CONCEPTS.map((concept, index) => {
-          const entry = ratings[concept.id] || {}
-          const unknown = Boolean(entry.unknown)
-          const value = entry.rating ?? 5
+          const entry = ratings[concept.id] || {};
+          const unknown = Boolean(entry.unknown);
+          const value = entry.rating ?? 5;
           return (
-            <div
-              key={concept.id}
-              className="bg-surface p-4 sm:p-5"
-            >
+            <div key={concept.id} className="bg-surface p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <span className="num mt-0.5 bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
-                    {String(index + 1).padStart(2, '0')}
+                  <span
+                    className={`num mt-0.5 px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${toneAt(index)}`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <h2 className="text-[14px] font-semibold leading-tight text-ink">
                     {concept.term}
@@ -74,16 +80,18 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                 </div>
                 <span
                   className={`num shrink-0 border-2 border-line px-2 py-0.5 text-[13px] font-bold tabular-nums ${
-                    unknown ? 'text-muted' : 'text-ink'
+                    unknown ? "text-muted" : "text-ink"
                   }`}
                 >
-                  {unknown ? '—' : value}
+                  {unknown ? "—" : value}
                 </span>
               </div>
 
-              <p className="mt-2.5 text-[12px] leading-relaxed text-muted">{concept.definition}</p>
+              <p className="mt-2.5 text-[12px] leading-relaxed text-muted">
+                {concept.definition}
+              </p>
 
-              <div className={`mt-3.5 ${unknown ? 'opacity-35' : ''}`}>
+              <div className={`mt-3.5 ${unknown ? "opacity-35" : ""}`}>
                 <input
                   type="range"
                   min="1"
@@ -92,7 +100,10 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                   value={value}
                   disabled={unknown}
                   onChange={(e) =>
-                    setEntry(concept.id, { rating: Number(e.target.value), unknown: false })
+                    setEntry(concept.id, {
+                      rating: Number(e.target.value),
+                      unknown: false,
+                    })
                   }
                   style={{ background: TRACK }}
                   aria-label={`Оценка термина ${concept.term}`}
@@ -103,12 +114,14 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                       key={n}
                       type="button"
                       disabled={unknown}
-                      onClick={() => setEntry(concept.id, { rating: n, unknown: false })}
+                      onClick={() =>
+                        setEntry(concept.id, { rating: n, unknown: false })
+                      }
                       aria-label={`${concept.term}: ${n}`}
                       className={`num h-5 border-line text-[9px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
                         !unknown && n === value
-                          ? 'bg-ink text-paper'
-                          : 'bg-surface text-muted hover:bg-accent hover:text-ink'
+                          ? "bg-ink text-paper"
+                          : "bg-surface text-muted hover:bg-accent hover:text-ink"
                       }`}
                     >
                       {n}
@@ -125,7 +138,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
               >
                 <span
                   className={`flex h-3.5 w-3.5 items-center justify-center border-2 border-line ${
-                    unknown ? 'bg-ink text-paper' : 'bg-transparent'
+                    unknown ? "bg-ink text-paper" : "bg-transparent"
                   }`}
                 >
                   {unknown && <Check className="h-2.5 w-2.5" strokeWidth={4} />}
@@ -133,7 +146,7 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
                 Незнакомый термин
               </button>
             </div>
-          )
+          );
         })}
       </div>
 
@@ -142,9 +155,10 @@ export default function Concepts({ ratings, onChange, onBack, onFinish }) {
           <ArrowLeft className="h-4 w-4" /> К вопросам
         </button>
         <button type="button" onClick={onFinish} className="btn-primary">
-          <Check className="h-4 w-4" /> Построить портрет <ArrowRight className="h-4 w-4" />
+          <Check className="h-4 w-4" /> Построить портрет{" "}
+          <ArrowRight className="h-4 w-4" />
         </button>
       </div>
     </div>
-  )
+  );
 }

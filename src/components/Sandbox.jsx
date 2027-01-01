@@ -1,19 +1,22 @@
-import React, { useMemo } from 'react'
-import { SlidersHorizontal, RotateCcw, ArrowRight, Share2 } from 'lucide-react'
-import { AXES, BLOCKS } from '../data/axes.js'
-import { analyzeProfile, encodeProfile } from '../engine/score.js'
+import React, { useMemo } from "react";
+import { SlidersHorizontal, RotateCcw, ArrowRight, Share2 } from "lucide-react";
+import { AXES, BLOCKS } from "../data/axes.js";
+import { analyzeProfile, encodeProfile } from "../engine/score.js";
+import Spectrum from "./Spectrum.jsx";
+import { toneAt } from "./tones.js";
 
 export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
-  const result = useMemo(() => analyzeProfile(axes), [axes])
+  const result = useMemo(() => analyzeProfile(axes), [axes]);
   const setAxis = (axisId, value) => {
-    const next = [...axes]
-    next[axisId - 1] = Number(value)
-    onChange(next)
-  }
+    const next = [...axes];
+    next[axisId - 1] = Number(value);
+    onChange(next);
+  };
 
   return (
     <div className="space-y-5 animate-fadeUp">
-      <div className="border-2 border-line">
+      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+        <Spectrum />
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -28,9 +31,10 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
               шкалы вручную
             </h1>
             <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-muted">
-              Двигайте шкалы от 0% (полюс А) к 100% (полюс Б) — портрет, ближайшая идеология и
-              название пересчитываются сразу. Удобно проверить устойчивость результата или сравнить
-              гипотетические позиции.
+              Двигайте шкалы от 0% (полюс А) к 100% (полюс Б) — портрет,
+              ближайшая идеология и название пересчитываются сразу. Удобно
+              проверить устойчивость результата или сравнить гипотетические
+              позиции.
             </p>
           </div>
 
@@ -46,7 +50,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="border-2 border-line">
+        <div className="border-2 border-line bg-surface/50 backdrop-blur-xl">
           {BLOCKS.map((block) => (
             <section
               key={block.id}
@@ -54,8 +58,10 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
             >
               <div className="mb-4 flex items-baseline justify-between gap-2 border-b-2 border-line pb-2">
                 <div className="flex items-baseline gap-2">
-                  <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
-                    {String(block.id).padStart(2, '0')}
+                  <span
+                    className={`num px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${toneAt(block.id - 1)}`}
+                  >
+                    {String(block.id).padStart(2, "0")}
                   </span>
                   <h2 className="text-[13px] font-semibold text-ink">
                     {block.title}
@@ -68,8 +74,8 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
 
               <div className="space-y-4">
                 {AXES.filter((axis) => axis.block === block.id).map((axis) => {
-                  const value = Math.round(axes[axis.id - 1])
-                  const left = 100 - value
+                  const value = Math.round(axes[axis.id - 1]);
+                  const left = 100 - value;
                   return (
                     <div key={axis.id}>
                       <div className="flex items-center justify-between gap-2">
@@ -77,7 +83,9 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                           htmlFor={`axis-${axis.id}`}
                           className="flex items-baseline gap-1.5 text-[12px] font-medium text-ink"
                         >
-                          <span className="num text-muted">{String(axis.id).padStart(2, '0')}</span>
+                          <span className="num text-muted">
+                            {String(axis.id).padStart(2, "0")}
+                          </span>
                           {axis.name}
                         </label>
                         <span className="num border-2 border-line px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-ink">
@@ -109,7 +117,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                         </span>
                       </div>
                     </div>
-                  )
+                  );
                 })}
               </div>
             </section>
@@ -133,14 +141,18 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
               <div className="mt-4 space-y-0 border-2 border-paper/25">
                 <div className="flex items-center justify-between gap-2 border-b-2 border-paper/25 px-2.5 py-2 text-[10px]">
                   <span className="text-paper/60">Ближайшая</span>
-                  <span className="num font-bold tabular-nums text-paper">{result.primary.match}%</span>
+                  <span className="num font-bold tabular-nums text-paper">
+                    {result.primary.match}%
+                  </span>
                 </div>
                 <div className="px-2.5 py-2 text-[11px] font-semibold">
                   {result.primary.ideology.title}
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t-2 border-paper/25 px-2.5 py-2 text-[10px]">
                   <span className="text-paper/60">Альтернатива</span>
-                  <span className="num font-bold tabular-nums">{result.alternative.match}%</span>
+                  <span className="num font-bold tabular-nums">
+                    {result.alternative.match}%
+                  </span>
                 </div>
                 <div className="border-t-2 border-paper/25 px-2.5 py-2 text-[11px] font-semibold">
                   {result.alternative.ideology.title}
@@ -183,5 +195,5 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
         </aside>
       </div>
     </div>
-  )
+  );
 }
