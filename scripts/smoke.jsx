@@ -72,6 +72,7 @@ const questionsRendered = byName('Questionnaire')
 const results = byName('Results')
 const headerLight = byName('Header')
 const headerDark = byName('Header(dark)')
+const app = byName('App')
 const checks = [
   ['Лендинг содержит «Начать анализ»', landing.includes('Начать анализ')],
   ['Лендинг содержит «Открыть симулятор 20 осей»', landing.includes('Открыть симулятор 20 осей')],
@@ -85,6 +86,9 @@ const checks = [
   ['Результаты: код профиля', results.includes('Скопировать код профиля')],
   ['Нет видимых undefined/NaN', !/undefined|NaN/.test(landing + questionsRendered + results)],
   ['Переключатель тёмной темы', headerLight.includes('Включить тёмную тему')],
+  ['Курсор-негатив отрисован', app.includes('cursor-ring')],
+  ['Размытые поля фона', (app.match(/aurora__blob--/g) || []).length === 3],
+  ['Зерно по всей странице', app.includes('page-grain')],
   ['Переключатель светлой темы', headerDark.includes('Включить светлую тему')],
 ]
 for (const [label, passed] of checks) {

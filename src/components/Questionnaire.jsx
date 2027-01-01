@@ -50,7 +50,7 @@ export default function Questionnaire({
 
   return (
     <div className="space-y-5 animate-fadeUp" ref={topRef}>
-      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+      <div className="border-2 border-line bg-surface/45 backdrop-blur-2xl">
         <Spectrum />
         <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-line p-5 sm:p-7">
           <div>
@@ -82,7 +82,7 @@ export default function Questionnaire({
         </div>
 
         <div className="flex items-stretch border-b-2 border-line">
-          <div className="flex-1 bg-surface">
+          <div className="flex-1 bg-surface/50">
             <div
               className="h-3 bg-poleA transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -107,13 +107,13 @@ export default function Questionnaire({
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="stagger space-y-3">
         {pageQuestions.map((q, i) => {
           const axis = AXIS_BY_ID[q.axisId];
           const selected = answers[q.id];
           const number = clampedPage * PAGE_SIZE + i + 1;
           return (
-            <div key={q.id} className="border-2 border-line bg-surface">
+            <div key={q.id} className="border-2 border-line bg-surface/75 backdrop-blur-lg">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-4 py-2">
                 <div className="flex items-center gap-2">
                   <span
@@ -145,7 +145,7 @@ export default function Questionnaire({
                         key={option.value}
                         type="button"
                         onClick={() => onAnswer(q.id, option.value)}
-                        className={`flex items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-medium transition-colors sm:flex-col sm:items-start sm:gap-1 sm:py-3 sm:text-[11px] sm:leading-tight ${
+                        className={`flex items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-medium transition duration-150 active:translate-y-px sm:flex-col sm:items-start sm:gap-1 sm:py-3 sm:text-[11px] sm:leading-tight ${
                           active
                             ? "bg-ink text-paper"
                             : "bg-surface text-muted hover:bg-accent hover:text-ink"

@@ -131,11 +131,11 @@ export default function Landing({
       </section>
 
       {/* 3 шага */}
-      <section className="grid gap-[2px] border-2 border-line bg-line md:grid-cols-3">
+      <section className="stagger grid gap-[2px] border-2 border-line bg-line md:grid-cols-3">
         {STEPS.map((step, index) => (
           <div
             key={step.title}
-            className="relative bg-paper/70 p-5 backdrop-blur-md sm:p-6"
+            className="relative bg-paper/55 p-5 backdrop-blur-xl sm:p-6"
           >
             <span
               className={`absolute left-0 top-0 h-full w-1.5 ${solidAt(index)}`}
@@ -162,7 +162,7 @@ export default function Landing({
       </section>
 
       {/* Выбор длины + запуск */}
-      <section className="border-2 border-line bg-surface/70 backdrop-blur-xl">
+      <section className="border-2 border-line bg-surface/55 backdrop-blur-2xl">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-5 py-3.5 sm:px-7">
           <h2 className="text-[13px] font-semibold text-ink">Длина теста</h2>
           <span className="text-[11px] text-muted">
@@ -241,9 +241,9 @@ export default function Landing({
             5 блоков · по 4 оси
           </span>
         </div>
-        <div className="grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <div className="stagger grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {BLOCKS.map((block) => (
-            <div key={block.id} className="relative bg-surface p-4 pt-5">
+            <div key={block.id} className="relative bg-surface/85 p-4 pt-5 backdrop-blur-md">
               <span
                 className={`absolute left-0 top-0 h-1.5 w-full ${solidAt(block.id - 1)}`}
                 aria-hidden="true"

@@ -7,6 +7,7 @@ import Concepts from "./components/Concepts.jsx";
 import Results from "./components/Results.jsx";
 import Sandbox from "./components/Sandbox.jsx";
 import CodeModal from "./components/CodeModal.jsx";
+import NegativeCursor from "./components/NegativeCursor.jsx";
 import { SELF_SPHERES } from "./data/axes.js";
 import { getQuestionsForLength } from "./data/questions.js";
 import { computeAxesFromAnswers, getProfileFromHash } from "./engine/score.js";
@@ -208,6 +209,7 @@ export default function App() {
         <span className="aurora__blob aurora__blob--violet" />
       </div>
       <div className="page-grain" aria-hidden="true" />
+      <NegativeCursor />
 
       <div className="relative z-10 bg-paper/45">
         <Header

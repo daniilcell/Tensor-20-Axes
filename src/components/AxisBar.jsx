@@ -14,7 +14,7 @@ export function AxisBar({ axis, value, compact = false }) {
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="group flex items-start gap-1.5 text-left"
+          className="group flex items-start gap-1.5 text-left transition-colors"
           aria-expanded={open}
         >
           <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-line text-ink transition-colors group-hover:bg-accent group-hover:text-ink">
@@ -41,12 +41,12 @@ export function AxisBar({ axis, value, compact = false }) {
       </div>
 
       <div
-        className="mt-1.5 flex h-3 w-full border-2 border-line bg-surface"
+        className="mt-1.5 flex h-3 w-full border-2 border-line bg-surface/60"
         role="img"
         aria-label={`${axis.name}: полюс А ${left}%, полюс Б ${v}%`}
       >
-        <div className="h-full bg-poleA" style={{ width: `${left}%` }} />
-        <div className="h-full bg-poleB" style={{ width: `${v}%` }} />
+        <div className="h-full bg-poleA transition-[width] duration-500 ease-out" style={{ width: `${left}%` }} />
+        <div className="h-full bg-poleB transition-[width] duration-500 ease-out" style={{ width: `${v}%` }} />
       </div>
 
       {!compact && (
@@ -110,7 +110,7 @@ export function AxisBlocks({ axes, compact = false }) {
               {block.subtitle}
             </span>
           </div>
-          <div className="space-y-3.5">
+          <div className="stagger space-y-3.5">
             {AXES.filter((axis) => axis.block === block.id).map((axis) => (
               <AxisBar
                 key={axis.id}

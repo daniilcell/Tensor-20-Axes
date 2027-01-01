@@ -29,7 +29,7 @@ export default function Header({
   const isDark = theme === "dark";
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-line bg-paper/70 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b-2 border-line bg-paper/50 backdrop-blur-2xl">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="flex items-center justify-between gap-3 py-2.5">
           <button
@@ -91,24 +91,26 @@ export default function Header({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex h-[34px] w-[34px] items-center justify-center border-2 border-line text-ink transition-colors hover:bg-ink hover:text-paper"
+              className="flex h-[34px] w-[34px] items-center justify-center border-2 border-line text-ink transition-all duration-200 hover:bg-ink hover:text-paper active:scale-95"
               aria-label={
                 isDark ? "Включить светлую тему" : "Включить тёмную тему"
               }
               title={isDark ? "Светлая тема" : "Тёмная тема"}
             >
-              {isDark ? (
-                <Sun className="h-4 w-4" strokeWidth={2} />
-              ) : (
-                <Moon className="h-4 w-4" strokeWidth={2} />
-              )}
+              {
+                isDark ? (
+                  <Sun className="h-4 w-4 transition-transform duration-300" strokeWidth={2} />
+                ) : (
+                  <Moon className="h-4 w-4 transition-transform duration-300" strokeWidth={2} />
+                )
+              }
             </button>
           </div>
         </div>
       </div>
 
       {/* Прогресс по этапам — плоская шкала с номерами */}
-      <div className="border-t-2 border-line bg-surface/40 backdrop-blur-xl">
+      <div className="border-t-2 border-line bg-surface/25 backdrop-blur-xl">
         <div className="mx-auto max-w-[1180px]">
           <div className="grid grid-cols-5 divide-x-2 divide-line border-line">
             {STEPS.map((step, index) => {
@@ -139,7 +141,7 @@ export default function Header({
                   >
                     0{index + 1}
                   </span>
-                  <span className="truncate text-[10px] font-medium sm:text-[11px]">
+                  <span className="truncate text-[10px] font-medium transition-colors sm:text-[11px]">
                     {step.label}
                   </span>
                 </button>

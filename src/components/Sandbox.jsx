@@ -15,7 +15,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
 
   return (
     <div className="space-y-5 animate-fadeUp">
-      <div className="border-2 border-line bg-surface/60 backdrop-blur-xl">
+      <div className="border-2 border-line bg-surface/45 backdrop-blur-2xl">
         <Spectrum />
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
@@ -50,7 +50,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="border-2 border-line bg-surface/50 backdrop-blur-xl">
+        <div className="border-2 border-line bg-surface/40 backdrop-blur-2xl">
           {BLOCKS.map((block) => (
             <section
               key={block.id}

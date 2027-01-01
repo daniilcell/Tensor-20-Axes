@@ -60,7 +60,7 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
       aria-label="Код профиля"
     >
       <div
-        className="w-full max-w-lg border-2 border-line bg-surface/85 backdrop-blur-2xl animate-fadeUp"
+        className="w-full max-w-lg border-2 border-line bg-surface/70 backdrop-blur-2xl animate-fadeUp"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">

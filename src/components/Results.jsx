@@ -100,7 +100,7 @@ export default function Results({
   return (
     <div className="space-y-7 animate-fadeUp">
       {/* Главный результат */}
-      <section className="border-2 border-line bg-surface/70 backdrop-blur-xl">
+      <section className="border-2 border-line bg-surface/55 backdrop-blur-2xl">
         <Spectrum />
 
         <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
@@ -161,11 +161,11 @@ export default function Results({
                   4 сферы
                 </span>
               </div>
-              <div className="grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2">
+              <div className="stagger grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2">
                 {result.bullets.map((bullet) => {
                   const Icon = BULLET_ICONS[bullet.key];
                   return (
-                    <div key={bullet.key} className="bg-surface p-3.5">
+                    <div key={bullet.key} className="bg-surface/85 p-3.5 backdrop-blur-md">
                       <div className="flex items-center gap-1.5">
                         <Icon
                           className="h-3.5 w-3.5 text-poleA-deep"
@@ -281,7 +281,7 @@ export default function Results({
           title="Ожидание vs Реальность"
           hint="порог расхождения 2,5 балла"
         />
-        <div className="border-2 border-line bg-surface/70 backdrop-blur-xl">
+        <div className="border-2 border-line bg-surface/55 backdrop-blur-2xl">
           {isGuest ? (
             <div className="p-5 text-[13px] leading-relaxed text-muted">
               Для сравнения с самооценкой пройдите тест на этом устройстве —
@@ -334,7 +334,7 @@ export default function Results({
                       </div>
                       <div className="flex h-2.5 border-2 border-line bg-surface">
                         <div
-                          className="h-full bg-ink"
+                          className="h-full bg-ink transition-[width] duration-500 ease-out"
                           style={{ width: `${gap.self * 10}%` }}
                         />
                       </div>
@@ -345,7 +345,7 @@ export default function Results({
                       </div>
                       <div className="flex h-2.5 border-2 border-line bg-surface">
                         <div
-                          className={`h-full ${gap.highlight ? "bg-poleB" : "bg-poleA"}`}
+                          className={`h-full transition-[width] duration-500 ease-out ${gap.highlight ? "bg-poleB" : "bg-poleA"}`}
                           style={{ width: `${gap.real * 10}%` }}
                         />
                       </div>
@@ -377,7 +377,7 @@ export default function Results({
           title="Матрица концептов"
           hint="когнитивные диссонансы"
         />
-        <div className="border-2 border-line bg-surface/70 backdrop-blur-xl">
+        <div className="border-2 border-line bg-surface/55 backdrop-blur-2xl">
           {isGuest ? (
             <div className="p-5 text-[13px] leading-relaxed text-muted">
               Оценки терминов хранятся на устройстве и не передаются в коде
@@ -385,11 +385,11 @@ export default function Results({
             </div>
           ) : (
             <>
-              <div className="grid gap-[2px] border-b-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              <div className="stagger grid gap-[2px] border-b-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
                 {concepts.map((item) => (
                   <div
                     key={item.concept.id}
-                    className={`p-3 ${item.dissonance ? "bg-poleB-tint" : "bg-surface"}`}
+                    className={`p-3 ${item.dissonance ? "bg-poleB-tint" : "bg-surface/85"}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-[11px] font-semibold leading-tight text-ink">
