@@ -32,7 +32,7 @@ export default {
           '"Liberation Sans"',
           'sans-serif',
         ],
-        mono: ['"SF Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
+        mono: ['"NKDuy Mono"', '"SF Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
       },
       // Швейцарская типографика: без скруглений
       borderRadius: {
