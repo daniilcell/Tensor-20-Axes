@@ -1,3 +1,33 @@
+/* ------------------------------------------------------------------ */
+/*  Шрифты                                                             */
+/*  NKDuy Mono (SIL OFL 1.1) — цифры, коды, служебные подписи.         */
+/*  Основной текстовый шрифт — системный гротеск: файл дисплейного     */
+/*  шрифта подключите по образцу ниже и поменяйте --font-app.          */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'NKDuy Mono';
+  src: url('./assets/fonts/nkduy-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NKDuy Mono';
+  src: url('./assets/fonts/nkduy-mono-medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NKDuy Mono';
+  src: url('./assets/fonts/nkduy-mono-bold.woff2') format('woff2');
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -76,9 +106,10 @@
   }
 }
 
-/* Стек шрифтов задаётся переменной, чтобы подключить свой файл в одном месте */
+/* Стек шрифтов задаётся переменными, чтобы подключить файл в одном месте */
 :root {
   --font-app: 'Helvetica Neue', Helvetica, Inter, 'Nimbus Sans', Arial, 'Liberation Sans', sans-serif;
+  --font-mono: 'NKDuy Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 
 @layer components {
@@ -116,6 +147,7 @@
   }
 
   .num {
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum' 1;
   }
