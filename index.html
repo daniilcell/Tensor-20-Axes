@@ -7,10 +7,21 @@
       name="description"
       content="Карта взглядов по 20 осям: самооценка, тест, отношение к концептам и подробный портрет без партийных ярлыков."
     />
-    <meta name="theme-color" content="#F6F8FA" />
+    <meta name="theme-color" content="#E9E5DB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100F0D" media="(prefers-color-scheme: dark)" />
     <title>20 осей — карта политических взглядов</title>
+    <script>
+      // Тема применяется до первой отрисовки, чтобы не было светлой вспышки
+      try {
+        var savedTheme = localStorage.getItem('tensor20.theme')
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (error) {}
+    </script>
   </head>
-  <body class="bg-canvas text-ink antialiased">
+  <body class="bg-paper text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

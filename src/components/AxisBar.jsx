@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Info, X } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 import { AXES, BLOCKS } from '../data/axes.js'
 
 export function AxisBar({ axis, value, compact = false }) {
@@ -8,67 +8,60 @@ export function AxisBar({ axis, value, compact = false }) {
   const left = 100 - v
 
   return (
-    <div className="relative">
+    <div>
       <div className="flex items-baseline justify-between gap-2">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="group flex items-center gap-1.5 text-left focus:outline-none"
+          className="group flex items-start gap-1.5 text-left"
           aria-expanded={open}
         >
-          <span className={`font-medium text-ink ${compact ? 'text-xs' : 'text-sm'}`}>
-            <span className="mr-1.5 text-muted/70">{axis.id}.</span>
+          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-line text-ink transition-colors group-hover:bg-accent group-hover:text-[#12100e]">
+            {open ? <Minus className="h-2.5 w-2.5" strokeWidth={3} /> : <Plus className="h-2.5 w-2.5" strokeWidth={3} />}
+          </span>
+          <span className={`font-bold uppercase leading-tight tracking-[0.04em] text-ink ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
+            <span className="num mr-1 text-muted">{String(axis.id).padStart(2, '0')}</span>
             {axis.name}
           </span>
-          <Info className="h-3.5 w-3.5 text-muted/60 transition group-hover:text-poleA" />
         </button>
-        <div className="flex shrink-0 items-center gap-2 text-[11px] font-semibold tabular-nums">
-          <span className="text-poleA-deep">{left}%</span>
-          <span className="text-muted/40">/</span>
-          <span className="text-poleB-deep">{v}%</span>
+        <div className="num flex shrink-0 items-center gap-1 text-[10px] font-bold tabular-nums">
+          <span className="text-poleA-deep">{left}</span>
+          <span className="text-muted/50">|</span>
+          <span className="text-poleB-deep">{v}</span>
         </div>
       </div>
 
       <div
-        className={`mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-line ${
-          compact ? 'h-2' : ''
-        }`}
+        className="mt-1.5 flex h-3 w-full border-2 border-line bg-surface"
         role="img"
         aria-label={`${axis.name}: полюс А ${left}%, полюс Б ${v}%`}
       >
-        <div
-          className="h-full bg-poleA transition-all duration-300"
-          style={{ width: `${left}%` }}
-        />
-        <div
-          className="h-full bg-poleB transition-all duration-300"
-          style={{ width: `${v}%` }}
-        />
+        <div className="h-full bg-poleA" style={{ width: `${left}%` }} />
+        <div className="h-full bg-poleB" style={{ width: `${v}%` }} />
       </div>
 
       {!compact && (
-        <div className="mt-1.5 flex items-start justify-between gap-2 text-[11px] leading-snug text-muted">
-          <span className="max-w-[48%] text-poleA-deep/80">{axis.poleA.label}</span>
-          <span className="max-w-[48%] text-right text-poleB-deep/80">{axis.poleB.label}</span>
+        <div className="mt-1 flex items-start justify-between gap-2 text-[9px] font-bold uppercase leading-tight tracking-[0.04em] text-muted">
+          <span className="max-w-[47%] text-poleA-deep/90">{axis.poleA.label}</span>
+          <span className="max-w-[47%] text-right text-poleB-deep/90">{axis.poleB.label}</span>
         </div>
       )}
 
       {open && (
-        <div className="mt-3 rounded-xl border border-line bg-canvas p-3 text-xs leading-relaxed text-muted animate-fadeUp">
-          <div className="mb-2 flex items-start justify-between gap-2">
-            <span className="font-medium text-ink">{axis.note}</span>
-            <button type="button" onClick={() => setOpen(false)} className="text-muted hover:text-ink">
-              <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg bg-white p-2.5">
-              <div className="font-semibold text-poleA-deep">0% · {axis.poleA.label}</div>
-              <div className="mt-0.5">{axis.poleA.description}</div>
+        <div className="mt-2 border-2 border-line bg-paper p-3 animate-fadeUp">
+          <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink">{axis.note}</div>
+          <div className="mt-2 grid gap-0 border-2 border-line sm:grid-cols-2">
+            <div className="border-line bg-poleA-tint p-2.5 sm:border-r-2">
+              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-poleA-deep">
+                0% · {axis.poleA.label}
+              </div>
+              <div className="mt-1 text-[10px] leading-snug text-ink">{axis.poleA.description}</div>
             </div>
-            <div className="rounded-lg bg-white p-2.5">
-              <div className="font-semibold text-poleB-deep">100% · {axis.poleB.label}</div>
-              <div className="mt-0.5">{axis.poleB.description}</div>
+            <div className="border-line bg-poleB-tint p-2.5 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0">
+              <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-poleB-deep">
+                100% · {axis.poleB.label}
+              </div>
+              <div className="mt-1 text-[10px] leading-snug text-ink">{axis.poleB.description}</div>
             </div>
           </div>
         </div>
@@ -79,17 +72,24 @@ export function AxisBar({ axis, value, compact = false }) {
 
 export function AxisBlocks({ axes, compact = false }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid border-2 border-line lg:grid-cols-2">
       {BLOCKS.map((block) => (
-        <section key={block.id} className="card p-5">
-          <div className="mb-4 flex items-baseline justify-between gap-2 border-b border-line pb-3">
-            <div>
-              <div className="label-kicker">Блок {block.id}</div>
-              <h3 className="mt-0.5 text-base font-semibold text-ink">{block.title}</h3>
+        <section
+          key={block.id}
+          className="border-line p-4 sm:p-5 [&:not(:last-child)]:border-b-2 lg:[&:nth-child(odd)]:border-r-2 lg:[&:not(:last-child)]:border-b-2"
+        >
+          <div className="mb-3 flex items-baseline justify-between gap-2 border-b-2 border-line pb-2">
+            <div className="flex items-baseline gap-2">
+              <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
+                {String(block.id).padStart(2, '0')}
+              </span>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink">{block.title}</h3>
             </div>
-            <span className="hidden text-xs text-muted sm:block">{block.subtitle}</span>
+            <span className="hidden max-w-[45%] text-right text-[9px] uppercase leading-tight tracking-[0.06em] text-muted sm:block">
+              {block.subtitle}
+            </span>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {AXES.filter((axis) => axis.block === block.id).map((axis) => (
               <AxisBar key={axis.id} axis={axis} value={axes[axis.id - 1]} compact={compact} />
             ))}

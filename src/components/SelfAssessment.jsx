@@ -2,43 +2,73 @@ import React from 'react'
 import { ArrowRight, ArrowLeft, RotateCcw } from 'lucide-react'
 import { SELF_SPHERES } from '../data/axes.js'
 
+const TRACK = 'linear-gradient(90deg, rgb(var(--pole-a)) 0 50%, rgb(var(--pole-b)) 50% 100%)'
+
 export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
   const setRating = (id, value) => onChange({ ...ratings, [id]: value })
 
   return (
     <div className="space-y-6 animate-fadeUp">
-      <div className="card p-6 sm:p-8">
-        <div className="label-kicker">Шаг 1 из 3</div>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Кто я, по моему мнению?
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          Оцените свои взгляды до начала теста. Здесь нет верных ответов: потом мы сравним эту
-          самооценку с тем, что покажут ваши ответы на вопросы.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-poleA" /> 1 — левый край шкалы
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-poleB" /> 10 — правый край шкалы
-          </span>
+      <div className="border-2 border-line">
+        <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="border-line p-6 sm:p-8 lg:border-r-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+                Шаг 1 / 3
+              </span>
+              <span className="kicker">До теста</span>
+            </div>
+            <h1 className="mt-5 max-w-xl text-[32px] font-bold uppercase leading-[0.94] tracking-tightest text-ink sm:text-[44px]">
+              Кто я,
+              <br />
+              по моему мнению?
+            </h1>
+            <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
+              Оцените свои взгляды до начала теста. Здесь нет верных ответов: потом мы сравним эту
+              самооценку с тем, что покажут ваши ответы на вопросы.
+            </p>
+          </div>
+
+          <div className="grain mesh-paper flex flex-col justify-between p-6">
+            <span className="relative z-[2] text-[10px] font-bold uppercase tracking-[0.2em] text-ink">
+              Шкала 1 – 10
+            </span>
+            <div className="relative z-[2] mt-6 space-y-2">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink">
+                <span className="h-3 w-3 bg-poleA" /> 1 — левый край
+              </div>
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink">
+                <span className="h-3 w-3 bg-poleB" /> 10 — правый край
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        {SELF_SPHERES.map((sphere) => {
+      <div className="border-2 border-line">
+        {SELF_SPHERES.map((sphere, index) => {
           const value = ratings[sphere.id] ?? 5
           return (
-            <div key={sphere.id} className="card p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="text-base font-semibold text-ink">{sphere.title}</h2>
-                <span className="rounded-lg bg-canvas px-2.5 py-1 text-sm font-semibold tabular-nums text-ink">
-                  {value} / 10
-                </span>
+            <div
+              key={sphere.id}
+              className="border-line p-5 sm:p-6 [&:not(:last-child)]:border-b-2"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 border-line text-[10px] font-bold tabular-nums text-ink">
+                    {index + 1}
+                  </span>
+                  <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink">
+                    {sphere.title}
+                  </h2>
+                </div>
+                <div className="flex items-baseline gap-1 border-2 border-line px-2 py-1">
+                  <span className="num text-lg font-bold leading-none tabular-nums text-ink">{value}</span>
+                  <span className="text-[10px] font-bold text-muted">/10</span>
+                </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4">
                 <input
                   type="range"
                   min="1"
@@ -46,29 +76,41 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
                   step="1"
                   value={value}
                   onChange={(e) => setRating(sphere.id, Number(e.target.value))}
-                  className="self-slider"
-                  style={{
-                    background: 'linear-gradient(90deg, #0D9488 0%, #CBD5E1 50%, #D97706 100%)',
-                  }}
+                  style={{ background: TRACK }}
                   aria-label={sphere.title}
                 />
-                <div className="mt-2 flex justify-between px-0.5 text-[10px] tabular-nums text-muted/60">
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                    <span key={n} className={n === value ? 'font-bold text-ink' : ''}>
+                {/* Плоская шкала-линейка */}
+                <div className="grid grid-cols-10 border-2 border-t-0 border-line">
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setRating(sphere.id, n)}
+                      aria-label={`${sphere.title}: ${n}`}
+                      className={`num h-6 border-line text-[10px] font-bold tabular-nums transition-colors [&:not(:last-child)]:border-r-2 ${
+                        n === value
+                          ? 'bg-ink text-paper'
+                          : 'bg-surface text-muted hover:bg-accent hover:text-[#12100e]'
+                      }`}
+                    >
                       {n}
-                    </span>
+                    </button>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 text-xs leading-snug">
-                <div className="rounded-xl bg-poleA-pale p-2.5 text-poleA-deep">
-                  <span className="font-semibold">1 · </span>
-                  {sphere.low}
+              <div className="mt-4 grid gap-0 border-2 border-line sm:grid-cols-2">
+                <div className="border-line bg-poleA-tint p-3 sm:border-r-2">
+                  <div className="num text-[10px] font-bold uppercase tracking-[0.14em] text-poleA-deep">
+                    1 · Левый край
+                  </div>
+                  <div className="mt-1 text-[11px] leading-snug text-ink">{sphere.low}</div>
                 </div>
-                <div className="rounded-xl bg-poleB-pale p-2.5 text-right text-poleB-deep">
-                  <span className="font-semibold">10 · </span>
-                  {sphere.high}
+                <div className="border-line bg-poleB-tint p-3 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0">
+                  <div className="num text-[10px] font-bold uppercase tracking-[0.14em] text-poleB-deep">
+                    10 · Правый край
+                  </div>
+                  <div className="mt-1 text-[11px] leading-snug text-ink">{sphere.high}</div>
                 </div>
               </div>
             </div>
@@ -83,12 +125,10 @@ export default function SelfAssessment({ ratings, onChange, onBack, onNext }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() =>
-              onChange(Object.fromEntries(SELF_SPHERES.map((s) => [s.id, 5])))
-            }
-            className="btn-secondary text-muted"
+            onClick={() => onChange(Object.fromEntries(SELF_SPHERES.map((s) => [s.id, 5])))}
+            className="btn-secondary"
           >
-            <RotateCcw className="h-4 w-4" /> По 5/10
+            <RotateCcw className="h-3.5 w-3.5" /> По 5/10
           </button>
           <button type="button" onClick={onNext} className="btn-primary">
             Перейти к тесту <ArrowRight className="h-4 w-4" />

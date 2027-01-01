@@ -1,14 +1,5 @@
 import React from 'react'
-import {
-  ArrowRight,
-  SlidersHorizontal,
-  Sparkles,
-  ListChecks,
-  Scale,
-  Layers,
-  ShieldCheck,
-  Compass,
-} from 'lucide-react'
+import { ArrowRight, SlidersHorizontal, Scale, ListChecks, Layers, ShieldCheck } from 'lucide-react'
 import { BLOCKS } from '../data/axes.js'
 
 const STEPS = [
@@ -31,130 +22,194 @@ const STEPS = [
 
 export default function Landing({ testLength, setTestLength, onStart, onSandbox }) {
   return (
-    <div className="space-y-8 animate-fadeUp">
-      {/* Hero */}
-      <section className="card relative overflow-hidden p-7 sm:p-10">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
-          style={{ background: 'linear-gradient(135deg, #0D9488, #D97706)' }}
-        />
-        <div className="relative max-w-3xl">
-          <div className="chip mb-5">
-            <Compass className="h-3.5 w-3.5 text-poleA" /> 5 блоков · 20 осей · 15 эталонных ветвей
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
-            Карта взглядов по 20 осям
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Вместо одного ярлыка — подробный портрет. Система задаёт вопросы по экономике,
-            обществу, власти, культуре и технологиям, сравнивает ваши ответы с 15 эталонными
-            позициями и показывает, где ваша самооценка расходится с реальными ответами.
-          </p>
+    <div className="space-y-6 animate-fadeUp">
+      {/* Hero: текст + графический блок */}
+      <section className="border-2 border-line">
+        <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
+          <div className="border-line p-6 sm:p-10 lg:border-r-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+                20 осей · 5 блоков
+              </span>
+              <span className="kicker">Диагностика без ярлыков</span>
+            </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-muted">
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-poleA" /> Полюс А · 0%
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-poleB" /> Полюс Б · 100%
-            </span>
-            <span className="text-muted/60">
-              Два спокойных цвета вместо привычной партийной палитры
-            </span>
+            <h1 className="mt-6 text-[40px] font-bold uppercase leading-[0.9] tracking-tightest text-ink sm:text-[68px]">
+              Карта
+              <br />
+              взглядов
+              <br />
+              <span className="inline-block bg-ink px-2 text-paper">по 20 осям</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
+              Вместо одного ярлыка — подробный портрет. Вопросы по экономике, обществу, власти,
+              культуре и технологиям, сравнение с 15 эталонными позициями и честная карта
+              расхождений между самооценкой и ответами.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t-2 border-line pt-4 text-[10px] font-bold uppercase tracking-[0.14em]">
+              <span className="inline-flex items-center gap-2 text-ink">
+                <span className="h-3 w-3 bg-poleA" /> Полюс А · 0%
+              </span>
+              <span className="inline-flex items-center gap-2 text-ink">
+                <span className="h-3 w-3 bg-poleB" /> Полюс Б · 100%
+              </span>
+              <span className="text-muted">Без партийных цветов</span>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <button type="button" onClick={onStart} className="btn-primary">
+                Начать анализ <ArrowRight className="h-4 w-4" />
+              </button>
+              <button type="button" onClick={onSandbox} className="btn-secondary">
+                <SlidersHorizontal className="h-4 w-4" /> Открыть симулятор 20 осей
+              </button>
+            </div>
+          </div>
+
+          {/* Плоский шумный градиент как графическая фигура */}
+          <div className="grain mesh-lime relative flex min-h-[300px] flex-col justify-between p-6 text-[#12100e] lg:min-h-full">
+            <div className="relative z-[2] flex items-start justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em]">Система координат</span>
+              <span className="border-2 border-[#12100e] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">
+                20 × 100
+              </span>
+            </div>
+
+            <div className="relative z-[2] grid grid-cols-3 items-end gap-3">
+              {[
+                { n: '20', label: 'осей' },
+                { n: '15', label: 'эталонов' },
+                { n: '16', label: 'концептов' },
+              ].map((item) => (
+                <div key={item.label}>
+                  <div className="num text-[44px] font-bold leading-none tracking-tightest sm:text-[56px]">
+                    {item.n}
+                  </div>
+                  <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em]">{item.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="relative z-[2] mt-6 border-2 border-[#12100e] bg-[#12100e] px-3 py-2 text-[#f5f2ea]">
+              <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.18em]">
+                <span>Коллективизм</span>
+                <span className="text-accent">→</span>
+                <span>Рынок</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 3 шага */}
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-[2px] border-2 border-line bg-line md:grid-cols-3">
         {STEPS.map((step, index) => (
-          <div key={step.title} className="card p-5">
+          <div key={step.title} className="bg-paper p-5 sm:p-6">
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-canvas text-ink">
-                <step.icon className="h-5 w-5" strokeWidth={1.8} />
-              </span>
-              <span className="text-xs font-semibold tabular-nums text-muted/50">0{index + 1}</span>
+              <step.icon className="h-5 w-5 text-ink" strokeWidth={1.8} />
+              <span className="num text-[11px] font-bold tabular-nums text-muted">0{index + 1}</span>
             </div>
-            <h2 className="mt-4 text-base font-semibold text-ink">{step.title}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.text}</p>
+            <h2 className="mt-5 text-sm font-bold uppercase tracking-[0.08em] text-ink">{step.title}</h2>
+            <p className="mt-2 text-[13px] leading-relaxed text-muted">{step.text}</p>
           </div>
         ))}
       </section>
 
       {/* Выбор длины + запуск */}
-      <section className="card p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="label-kicker">Перед стартом</div>
-            <h2 className="mt-1 text-lg font-semibold text-ink">Выберите длину теста</h2>
-          </div>
-          <span className="text-xs text-muted">Прогресс сохраняется автоматически</span>
+      <section className="border-2 border-line bg-surface">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-5 py-3.5 sm:px-7">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink">
+            Длина теста
+          </h2>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
+            Прогресс сохраняется сам
+          </span>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => setTestLength('express')}
-            className={`rounded-2xl border p-4 text-left transition ${
-              testLength === 'express'
-                ? 'border-ink bg-canvas ring-1 ring-ink/10'
-                : 'border-line bg-white hover:border-[#C9D3DC]'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-ink">Экспресс</span>
-              <span className="chip">≈ 5 минут</span>
-            </div>
-            <p className="mt-1.5 text-sm text-muted">40 вопросов — по 2 на каждую ось.</p>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setTestLength('full')}
-            className={`rounded-2xl border p-4 text-left transition ${
-              testLength === 'full'
-                ? 'border-ink bg-canvas ring-1 ring-ink/10'
-                : 'border-line bg-white hover:border-[#C9D3DC]'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold text-ink">Полный</span>
-              <span className="chip">≈ 10 минут</span>
-            </div>
-            <p className="mt-1.5 text-sm text-muted">80 вопросов — по 4 на каждую ось, точнее карта.</p>
-          </button>
+        <div className="grid gap-[2px] bg-line sm:grid-cols-2">
+          {[
+            {
+              id: 'express',
+              title: 'Экспресс',
+              count: '40',
+              note: 'по 2 вопроса на ось · ≈ 5 минут',
+            },
+            {
+              id: 'full',
+              title: 'Полный',
+              count: '80',
+              note: 'по 4 вопроса на ось · ≈ 10 минут',
+            },
+          ].map((option) => {
+            const selected = testLength === option.id
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setTestLength(option.id)}
+                className={`flex items-start justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-7 ${
+                  selected ? 'bg-accent text-[#12100e]' : 'bg-surface hover:bg-paper'
+                }`}
+              >
+                <span>
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={`h-3 w-3 border-2 ${
+                        selected ? 'border-[#12100e] bg-[#12100e]' : 'border-line'
+                      }`}
+                    />
+                    <span className="text-[13px] font-bold uppercase tracking-[0.1em]">
+                      {option.title}
+                    </span>
+                  </span>
+                  <span className={`mt-2 block text-[11px] ${selected ? 'text-[#12100e]/70' : 'text-muted'}`}>
+                    {option.note}
+                  </span>
+                </span>
+                <span className="num text-[40px] font-bold leading-none tracking-tightest">
+                  {option.count}
+                </span>
+              </button>
+            )
+          })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={onStart} className="btn-primary px-6">
-            <Sparkles className="h-4 w-4" /> Начать анализ <ArrowRight className="h-4 w-4" />
-          </button>
-          <button type="button" onClick={onSandbox} className="btn-secondary">
-            <SlidersHorizontal className="h-4 w-4" /> Открыть симулятор 20 осей
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-line px-5 py-4 sm:px-7">
+          <p className="max-w-md text-[11px] leading-relaxed text-muted">
+            Ответы можно менять до самого конца — карта пересчитается автоматически.
+          </p>
+          <button type="button" onClick={onStart} className="btn-primary">
+            Начать анализ <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </section>
 
       {/* Обзор блоков */}
       <section>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-ink">Структура карты</h2>
-          <span className="text-xs text-muted">Каждый блок по 4 оси</span>
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink">Структура карты</h2>
+          <span className="text-[10px] uppercase tracking-[0.14em] text-muted">5 блоков · по 4 оси</span>
         </div>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {BLOCKS.map((block) => (
-            <div key={block.id} className="card p-3.5">
-              <div className="label-kicker">Блок {block.id}</div>
-              <div className="mt-1 text-sm font-medium text-ink">{block.title}</div>
-              <div className="mt-1 text-xs leading-snug text-muted">{block.subtitle}</div>
+            <div key={block.id} className="bg-surface p-4">
+              <div className="num text-[11px] font-bold tabular-nums text-poleA-deep">
+                0{block.id}
+              </div>
+              <div className="mt-2 text-[12px] font-bold uppercase leading-tight tracking-[0.06em] text-ink">
+                {block.title}
+              </div>
+              <div className="mt-1.5 text-[11px] leading-snug text-muted">{block.subtitle}</div>
             </div>
           ))}
         </div>
       </section>
 
-      <p className="flex items-center gap-2 text-xs text-muted">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-poleA" />
-        Всё считается в браузере: нет регистрации, серверов и передачи ответов третьим лицам.
+      <p className="flex items-center gap-2 border-2 border-line px-4 py-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-poleA-deep" strokeWidth={2} />
+        Всё считается в браузере: без регистрации, серверов и передачи ответов третьим лицам
       </p>
     </div>
   )

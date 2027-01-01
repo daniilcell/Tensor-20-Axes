@@ -12,6 +12,17 @@ import { getQuestionsForLength } from './data/questions.js'
 import { computeAxesFromAnswers, getProfileFromHash } from './engine/score.js'
 
 const STORAGE_KEY = 'tensor20.state.v1'
+const THEME_KEY = 'tensor20.theme'
+
+function getInitialTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY)
+    if (saved === 'dark' || saved === 'light') return saved
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
 const DEFAULT_SELF = Object.fromEntries(SELF_SPHERES.map((s) => [s.id, 5]))
 
 function loadSavedState() {
@@ -65,6 +76,17 @@ export default function App() {
     return base
   })
   const [codeModalOpen, setCodeModalOpen] = useState(false)
+  const [theme, setTheme] = useState(getInitialTheme)
+
+  // Тёмная/светлая тема: класс на <html> + запоминание выбора
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    try {
+      window.localStorage.setItem(THEME_KEY, theme)
+    } catch {
+      // Приватный режим браузера
+    }
+  }, [theme])
 
   // Сохранение прогресса
   useEffect(() => {
@@ -155,16 +177,18 @@ export default function App() {
   const hasTestData = Object.keys(state.answers).length > 0
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-paper">
       <Header
         screen={state.screen}
         onNavigate={navigate}
         onSandbox={startSandbox}
         onOpenCode={() => setCodeModalOpen(true)}
         canReturnToResults={hasTestData || Boolean(state.axesOverride)}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       />
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 sm:py-8">
         {state.screen === 'landing' && (
           <Landing
             testLength={state.testLength}
@@ -235,10 +259,15 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-line bg-white/70 py-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-muted sm:px-6">
+      <footer className="mt-8 border-t-2 border-line bg-surface">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[9px] font-bold uppercase tracking-[0.14em] text-muted sm:px-6">
           <span>20 осей · нейтральная карта политических взглядов</span>
-          <span>Все расчёты идут локально в браузере · без партийных цветов</span>
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 bg-poleA" />
+            <span className="h-2.5 w-2.5 bg-poleB" />
+            <span className="h-2.5 w-2.5 bg-accent" />
+            расчёты локально в браузере
+          </span>
         </div>
       </footer>
 

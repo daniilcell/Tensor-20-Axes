@@ -2,123 +2,259 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/*  Палитра: швейцарский плоский стиль, тёплая бумага вместо белого     */
+/* ------------------------------------------------------------------ */
 @layer base {
+  :root {
+    --paper: 233 229 219; /* #E9E5DB */
+    --surface: 245 242 234; /* #F5F2EA */
+    --ink: 18 16 14; /* #12100E */
+    --muted: 104 98 89; /* #686259 */
+    --line: 18 16 14; /* жёсткая чёрная линия */
+
+    --pole-a: 13 148 136; /* Deep Teal */
+    --pole-a-deep: 9 100 91;
+    --pole-a-tint: 203 236 230;
+
+    --pole-b: 217 119 6; /* Warm Amber */
+    --pole-b-deep: 143 77 4;
+    --pole-b-tint: 248 225 183;
+
+    --accent: 214 240 92; /* сигнальный лайм */
+    --grain: 0.32;
+  }
+
+  .dark {
+    --paper: 16 15 13; /* #100F0D */
+    --surface: 28 26 22; /* #1C1A16 */
+    --ink: 240 236 226; /* #F0ECE2 */
+    --muted: 158 152 141;
+    --line: 226 221 209;
+
+    --pole-a: 45 212 191;
+    --pole-a-deep: 110 231 210;
+    --pole-a-tint: 15 58 53;
+
+    --pole-b: 245 158 11;
+    --pole-b-deep: 252 211 77;
+    --pole-b-tint: 62 40 10;
+
+    --accent: 214 240 92;
+    --grain: 0.22;
+  }
+
   html {
     scroll-behavior: smooth;
+    background-color: rgb(var(--paper));
   }
+
   body {
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-paper text-ink;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ни одного скругления во всём интерфейсе */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: #12100e;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 2px;
+  }
+
+  .dark ::selection {
+    color: #12100e;
   }
 }
 
 @layer components {
+  /* Жёсткие блоки вместо карточек с тенями */
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-card;
+    @apply border-2 border-line bg-surface;
   }
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-[#283746] focus:outline-none focus:ring-2 focus:ring-ink/25 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+
+  .card-ink {
+    @apply border-2 border-line bg-ink text-paper;
   }
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:border-[#C9D3DC] hover:bg-[#FAFBFC] focus:outline-none focus:ring-2 focus:ring-ink/15 active:scale-[0.99];
-  }
-  .btn-quiet {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-[#EEF2F5] hover:text-ink;
-  }
-  .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted;
-  }
+
   .label-kicker {
-    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+    @apply text-[10px] font-bold uppercase tracking-[0.22em] text-muted;
+  }
+
+  .kicker {
+    @apply text-[10px] font-bold uppercase tracking-[0.22em] text-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border-2 border-line px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-ink;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[11px] font-bold uppercase tracking-[0.12em] text-paper transition-colors duration-150 hover:bg-accent hover:text-[#12100e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-transparent px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-ink transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-1.5 px-1 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .field {
+    @apply w-full border-2 border-line bg-surface px-3 py-2.5 font-mono text-xs text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-ink;
   }
 }
 
-/* Нейтральные ползунки: от Deep Teal (0%) к Warm Amber (100%) */
-input[type='range'].axis-slider {
+/* ------------------------------------------------------------------ */
+/*  Зерно поверх плоских цветов                                        */
+/* ------------------------------------------------------------------ */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: var(--grain);
+  mix-blend-mode: multiply;
+}
+
+.dark .grain::after {
+  mix-blend-mode: screen;
+}
+
+/* Плоские «шумные» градиенты: жёсткие фигуры + зерно.
+   Цвета фиксированные, чтобы графические блоки выглядели одинаково
+   в светлой и тёмной теме и всегда читались с тёмным текстом. */
+.mesh-lime {
+  background-color: #d6f05c;
+  background-image:
+    radial-gradient(circle at 18% 24%, #0d9488 0 29%, transparent 30%),
+    radial-gradient(circle at 84% 76%, #d97706 0 24%, transparent 25%),
+    linear-gradient(180deg, transparent 0 64%, #12100e 64% 100%);
+}
+
+.mesh-teal {
+  background-color: #0d9488;
+  background-image:
+    radial-gradient(circle at 80% 16%, #d6f05c 0 20%, transparent 21%),
+    linear-gradient(120deg, transparent 0 58%, #d97706 58% 100%);
+}
+
+.mesh-amber {
+  background-color: #e08b12;
+  background-image:
+    radial-gradient(circle at 20% 82%, #12100e 0 24%, transparent 25%),
+    linear-gradient(120deg, #d6f05c 0 24%, transparent 24% 100%);
+}
+
+.mesh-paper {
+  background-color: rgb(var(--surface));
+  background-image:
+    repeating-linear-gradient(90deg, rgb(var(--line) / 0.16) 0 1px, transparent 1px 40px),
+    radial-gradient(circle at 92% 92%, rgb(var(--pole-a)) 0 14%, transparent 15%),
+    radial-gradient(circle at 6% 96%, rgb(var(--pole-b)) 0 9%, transparent 10%);
+}
+
+/* Графические фигуры */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgb(var(--ink) / 0.85) 0 2px,
+    transparent 2px 9px
+  );
+}
+
+.dots {
+  background-image: radial-gradient(rgb(var(--ink) / 0.55) 1.4px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.diagonals {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--ink)) 0 6px,
+    rgb(var(--accent)) 6px 12px
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ползунки — плоские, с квадратным бегунком                          */
+/* ------------------------------------------------------------------ */
+input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
-  border-radius: 9999px;
+  height: 12px;
+  border: 2px solid rgb(var(--line));
   outline: none;
   cursor: pointer;
+  background-color: rgb(var(--surface));
 }
 
-input[type='range'].axis-slider::-webkit-slider-thumb {
+input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
+  width: 16px;
+  height: 24px;
+  background: rgb(var(--surface));
+  border: 2px solid rgb(var(--line));
+  transition: transform 0.12s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scaleX(1.15);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
   height: 22px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 2.5px solid #16202a;
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.18);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: rgb(var(--surface));
+  border: 2px solid rgb(var(--line));
 }
 
-input[type='range'].axis-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  box-shadow: 0 3px 12px rgba(16, 24, 40, 0.24);
+input[type='range']::-moz-range-track {
+  background: transparent;
 }
 
-input[type='range'].axis-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 2.5px solid #16202a;
-  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.18);
-  cursor: pointer;
+input[type='range']:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 3px;
 }
 
-input[type='range'].axis-slider:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.22);
-}
-
-/* Скруглённая полоса для самооценки (1–10) */
-input[type='range'].self-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-}
-
-input[type='range'].self-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 2.5px solid #16202a;
-  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.16);
-  transition: transform 0.15s ease;
-}
-
-input[type='range'].self-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-input[type='range'].self-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 2.5px solid #16202a;
-  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.16);
-  cursor: pointer;
-}
-
+/* ------------------------------------------------------------------ */
+/*  Переходы между экранами                                            */
+/* ------------------------------------------------------------------ */
 .screen-enter {
-  animation: screenEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: screenEnter 0.32s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 @keyframes screenEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -126,9 +262,21 @@ input[type='range'].self-slider::-moz-range-thumb {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter,
+  .animate-fadeUp,
+  .animate-slideIn {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

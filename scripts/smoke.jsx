@@ -41,7 +41,8 @@ const concepts = Object.fromEntries(CONCEPTS.map((c, i) => [c.id, { rating: (i %
 
 const noop = () => {}
 const cases = [
-  ['Header', <Header screen="results" onNavigate={noop} onSandbox={noop} onOpenCode={noop} canReturnToResults />],
+  ['Header(dark)', <Header screen="quiz" onNavigate={noop} onSandbox={noop} onOpenCode={noop} theme="dark" onToggleTheme={noop} />],
+  ['Header', <Header screen="results" onNavigate={noop} onSandbox={noop} onOpenCode={noop} canReturnToResults theme="light" onToggleTheme={noop} />],
   ['Landing', <Landing testLength="express" setTestLength={noop} onStart={noop} onSandbox={noop} />],
   ['SelfAssessment', <SelfAssessment ratings={self} onChange={noop} onBack={noop} onNext={noop} />],
   ['Questionnaire', <Questionnaire testLength="express" answers={{ 1: 1, 2: 0.5 }} onAnswer={noop} onBack={noop} onFinish={noop} />],
@@ -65,9 +66,12 @@ for (const [name, element] of cases) {
   }
 }
 
-const landing = renderToString(cases[1][1])
-const questionsRendered = renderToString(cases[3][1])
-const results = renderToString(cases[5][1])
+const byName = (name) => renderToString(cases.find(([caseName]) => caseName === name)[1])
+const landing = byName('Landing')
+const questionsRendered = byName('Questionnaire')
+const results = byName('Results')
+const headerLight = byName('Header')
+const headerDark = byName('Header(dark)')
 const checks = [
   ['Лендинг содержит «Начать анализ»', landing.includes('Начать анализ')],
   ['Лендинг содержит «Открыть симулятор 20 осей»', landing.includes('Открыть симулятор 20 осей')],
@@ -80,6 +84,8 @@ const checks = [
   ['Результаты: кнопка симулятора', results.includes('Открыть в симуляторе')],
   ['Результаты: код профиля', results.includes('Скопировать код профиля')],
   ['Нет видимых undefined/NaN', !/undefined|NaN/.test(landing + questionsRendered + results)],
+  ['Переключатель тёмной темы', headerLight.includes('Включить тёмную тему')],
+  ['Переключатель светлой темы', headerDark.includes('Включить светлую тему')],
 ]
 for (const [label, passed] of checks) {
   if (!passed) failed++
