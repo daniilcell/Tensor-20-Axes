@@ -28,13 +28,13 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
         <div className="grid lg:grid-cols-[1.12fr_0.88fr]">
           <div className="border-line p-6 sm:p-10 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 20 осей · 5 блоков
               </span>
               <span className="kicker">Диагностика без ярлыков</span>
             </div>
 
-            <h1 className="mt-6 text-[40px] font-bold uppercase leading-[0.9] tracking-tightest text-ink sm:text-[68px]">
+            <h1 className="mt-6 text-[38px] font-bold leading-[0.98] tracking-tight text-ink sm:text-[60px]">
               Карта
               <br />
               взглядов
@@ -69,10 +69,10 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
           </div>
 
           {/* Плоский шумный градиент как графическая фигура */}
-          <div className="grain mesh-lime relative flex min-h-[300px] flex-col justify-between p-6 text-[#12100e] lg:min-h-full">
+          <div className="grain mesh-gray relative flex min-h-[300px] flex-col justify-between p-6 text-[#241f18] lg:min-h-full">
             <div className="relative z-[2] flex items-start justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em]">Система координат</span>
-              <span className="border-2 border-[#12100e] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">
+              <span className="text-[11px] font-semibold">Система координат</span>
+              <span className="border-2 border-[#241f18] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
                 20 × 100
               </span>
             </div>
@@ -92,10 +92,10 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
               ))}
             </div>
 
-            <div className="relative z-[2] mt-6 border-2 border-[#12100e] bg-[#12100e] px-3 py-2 text-[#f5f2ea]">
+            <div className="relative z-[2] mt-6 border-2 border-[#241f18] bg-[#241f18] px-3 py-2 text-[#E4DED1]">
               <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.18em]">
                 <span>Коллективизм</span>
-                <span className="text-accent">→</span>
+                <span className="text-[#E4DED1]/70">→</span>
                 <span>Рынок</span>
               </div>
             </div>
@@ -111,7 +111,7 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
               <step.icon className="h-5 w-5 text-ink" strokeWidth={1.8} />
               <span className="num text-[11px] font-bold tabular-nums text-muted">0{index + 1}</span>
             </div>
-            <h2 className="mt-5 text-sm font-bold uppercase tracking-[0.08em] text-ink">{step.title}</h2>
+            <h2 className="mt-5 text-base font-semibold text-ink">{step.title}</h2>
             <p className="mt-2 text-[13px] leading-relaxed text-muted">{step.text}</p>
           </div>
         ))}
@@ -120,12 +120,8 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
       {/* Выбор длины + запуск */}
       <section className="border-2 border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line px-5 py-3.5 sm:px-7">
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink">
-            Длина теста
-          </h2>
-          <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
-            Прогресс сохраняется сам
-          </span>
+          <h2 className="text-[13px] font-semibold text-ink">Длина теста</h2>
+          <span className="text-[11px] text-muted">Прогресс сохраняется сам</span>
         </div>
 
         <div className="grid gap-[2px] bg-line sm:grid-cols-2">
@@ -150,21 +146,21 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
                 type="button"
                 onClick={() => setTestLength(option.id)}
                 className={`flex items-start justify-between gap-4 px-5 py-5 text-left transition-colors sm:px-7 ${
-                  selected ? 'bg-accent text-[#12100e]' : 'bg-surface hover:bg-paper'
+                  selected ? 'bg-accent text-ink' : 'bg-surface hover:bg-paper'
                 }`}
               >
                 <span>
                   <span className="flex items-center gap-2">
                     <span
                       className={`h-3 w-3 border-2 ${
-                        selected ? 'border-[#12100e] bg-[#12100e]' : 'border-line'
+                        selected ? 'border-ink bg-ink' : 'border-line'
                       }`}
                     />
-                    <span className="text-[13px] font-bold uppercase tracking-[0.1em]">
+                    <span className="text-[13px] font-semibold">
                       {option.title}
                     </span>
                   </span>
-                  <span className={`mt-2 block text-[11px] ${selected ? 'text-[#12100e]/70' : 'text-muted'}`}>
+                  <span className={`mt-2 block text-[11px] ${selected ? 'text-ink/70' : 'text-muted'}`}>
                     {option.note}
                   </span>
                 </span>
@@ -189,7 +185,7 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
       {/* Обзор блоков */}
       <section>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink">Структура карты</h2>
+          <h2 className="text-[13px] font-semibold text-ink">Структура карты</h2>
           <span className="text-[10px] uppercase tracking-[0.14em] text-muted">5 блоков · по 4 оси</span>
         </div>
         <div className="grid gap-[2px] border-2 border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
@@ -198,7 +194,7 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
               <div className="num text-[11px] font-bold tabular-nums text-poleA-deep">
                 0{block.id}
               </div>
-              <div className="mt-2 text-[12px] font-bold uppercase leading-tight tracking-[0.06em] text-ink">
+              <div className="mt-2 text-[13px] font-semibold leading-snug text-ink">
                 {block.title}
               </div>
               <div className="mt-1.5 text-[11px] leading-snug text-muted">{block.subtitle}</div>
@@ -207,7 +203,7 @@ export default function Landing({ testLength, setTestLength, onStart, onSandbox 
         </div>
       </section>
 
-      <p className="flex items-center gap-2 border-2 border-line px-4 py-3 text-[11px] uppercase tracking-[0.08em] text-muted">
+      <p className="flex items-center gap-2 border-2 border-line px-4 py-3 text-[12px] text-muted">
         <ShieldCheck className="h-4 w-4 shrink-0 text-poleA-deep" strokeWidth={2} />
         Всё считается в браузере: без регистрации, серверов и передачи ответов третьим лицам
       </p>

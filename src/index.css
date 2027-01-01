@@ -3,45 +3,46 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Палитра: швейцарский плоский стиль, тёплая бумага вместо белого     */
+/*  Палитра: швейцарский плоский стиль, мягкий контраст, тёплая бумага  */
+/*  Две основные краски (Deep Teal / Warm Amber) + нейтральный графит.  */
 /* ------------------------------------------------------------------ */
 @layer base {
   :root {
-    --paper: 233 229 219; /* #E9E5DB */
-    --surface: 245 242 234; /* #F5F2EA */
-    --ink: 18 16 14; /* #12100E */
-    --muted: 104 98 89; /* #686259 */
-    --line: 18 16 14; /* жёсткая чёрная линия */
+    --paper: 228 222 209; /* #E4DED1 — тёплая бумага, не белый */
+    --surface: 239 234 223; /* #EFEADF */
+    --ink: 46 42 36; /* #2E2A24 — графит вместо чёрного */
+    --muted: 101 94 83; /* #655E53 */
+    --line: 88 81 69; /* #585145 — линия мягче текста */
 
-    --pole-a: 13 148 136; /* Deep Teal */
-    --pole-a-deep: 9 100 91;
-    --pole-a-tint: 203 236 230;
+    --pole-a: 21 124 117; /* приглушённый Deep Teal */
+    --pole-a-deep: 18 100 94;
+    --pole-a-tint: 203 224 219;
 
-    --pole-b: 217 119 6; /* Warm Amber */
-    --pole-b-deep: 143 77 4;
-    --pole-b-tint: 248 225 183;
+    --pole-b: 190 124 38; /* приглушённый Warm Amber */
+    --pole-b-deep: 130 82 15;
+    --pole-b-tint: 231 214 186;
 
-    --accent: 214 240 92; /* сигнальный лайм */
-    --grain: 0.32;
+    --accent: 210 203 189; /* нейтральный тёплый серый (без третьего цвета) */
+    --grain: 0.26;
   }
 
   .dark {
-    --paper: 16 15 13; /* #100F0D */
-    --surface: 28 26 22; /* #1C1A16 */
-    --ink: 240 236 226; /* #F0ECE2 */
-    --muted: 158 152 141;
-    --line: 226 221 209;
+    --paper: 26 24 20; /* #1A1814 */
+    --surface: 37 34 29; /* #25221D */
+    --ink: 224 217 204; /* #E0D9CC — не чисто белый */
+    --muted: 160 152 138;
+    --line: 148 139 124;
 
-    --pole-a: 45 212 191;
-    --pole-a-deep: 110 231 210;
-    --pole-a-tint: 15 58 53;
+    --pole-a: 108 190 180;
+    --pole-a-deep: 146 216 207;
+    --pole-a-tint: 31 62 58;
 
-    --pole-b: 245 158 11;
-    --pole-b-deep: 252 211 77;
-    --pole-b-tint: 62 40 10;
+    --pole-b: 214 160 94;
+    --pole-b-deep: 231 186 126;
+    --pole-b-tint: 62 46 25;
 
-    --accent: 214 240 92;
-    --grain: 0.22;
+    --accent: 60 55 46;
+    --grain: 0.18;
   }
 
   html {
@@ -52,7 +53,7 @@
   body {
     background-color: rgb(var(--paper));
     color: rgb(var(--ink));
-    font-family: 'Helvetica Neue', Helvetica, Inter, 'Nimbus Sans', Arial, 'Liberation Sans', sans-serif;
+    font-family: var(--font-app);
     font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1;
     -webkit-font-smoothing: antialiased;
   }
@@ -65,18 +66,19 @@
   }
 
   ::selection {
-    background: rgb(var(--accent));
-    color: #12100e;
+    background: rgb(var(--ink) / 0.18);
+    color: rgb(var(--ink));
   }
 
   :focus-visible {
     outline: 2px solid rgb(var(--ink));
     outline-offset: 2px;
   }
+}
 
-  .dark ::selection {
-    color: #12100e;
-  }
+/* Стек шрифтов задаётся переменной, чтобы подключить свой файл в одном месте */
+:root {
+  --font-app: 'Helvetica Neue', Helvetica, Inter, 'Nimbus Sans', Arial, 'Liberation Sans', sans-serif;
 }
 
 @layer components {
@@ -90,27 +92,27 @@
   }
 
   .label-kicker {
-    @apply text-[10px] font-bold uppercase tracking-[0.22em] text-muted;
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-muted;
   }
 
   .kicker {
-    @apply text-[10px] font-bold uppercase tracking-[0.22em] text-muted;
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-muted;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 border-2 border-line px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-ink;
+    @apply inline-flex items-center gap-1.5 border-2 border-line px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[11px] font-bold uppercase tracking-[0.12em] text-paper transition-colors duration-150 hover:bg-accent hover:text-[#12100e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-ink px-5 py-3 text-[13px] font-semibold text-paper transition-colors duration-150 hover:bg-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-transparent px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-ink transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-line bg-transparent px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-1.5 px-1 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
+    @apply inline-flex items-center justify-center gap-1.5 px-1 py-2 text-[12px] font-semibold text-muted underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-ink;
   }
 
   .num {
@@ -147,58 +149,57 @@
   mix-blend-mode: screen;
 }
 
-/* Плоские «шумные» градиенты: жёсткие фигуры + зерно.
-   Цвета фиксированные, чтобы графические блоки выглядели одинаково
-   в светлой и тёмной теме и всегда читались с тёмным текстом. */
-.mesh-lime {
-  background-color: #d6f05c;
-  background-image:
-    radial-gradient(circle at 18% 24%, #0d9488 0 29%, transparent 30%),
-    radial-gradient(circle at 84% 76%, #d97706 0 24%, transparent 25%),
-    linear-gradient(180deg, transparent 0 64%, #12100e 64% 100%);
-}
-
+/* Плоские «шумные» градиенты: только две краски + нейтраль.
+   Цвета фиксированные, текст внутри — на контрастных плашках. */
 .mesh-teal {
-  background-color: #0d9488;
+  background-color: #1a7f78;
   background-image:
-    radial-gradient(circle at 80% 16%, #d6f05c 0 20%, transparent 21%),
-    linear-gradient(120deg, transparent 0 58%, #d97706 58% 100%);
+    radial-gradient(circle at 82% 14%, rgb(228 222 209 / 0.85) 0 18%, transparent 19%),
+    linear-gradient(122deg, transparent 0 62%, rgb(26 24 20 / 0.9) 62% 100%);
 }
 
 .mesh-amber {
-  background-color: #e08b12;
+  background-color: #bd8a44;
   background-image:
-    radial-gradient(circle at 20% 82%, #12100e 0 24%, transparent 25%),
-    linear-gradient(120deg, #d6f05c 0 24%, transparent 24% 100%);
+    radial-gradient(circle at 18% 80%, rgb(26 24 20 / 0.9) 0 22%, transparent 23%),
+    linear-gradient(120deg, rgb(228 222 209 / 0.7) 0 22%, transparent 22% 100%);
+}
+
+.mesh-gray {
+  background-color: #cdc6b6;
+  background-image:
+    radial-gradient(circle at 20% 22%, #1a7f78 0 26%, transparent 27%),
+    radial-gradient(circle at 84% 74%, #bd8a44 0 22%, transparent 23%),
+    linear-gradient(180deg, transparent 0 68%, #1a1814 68% 100%);
 }
 
 .mesh-paper {
   background-color: rgb(var(--surface));
   background-image:
-    repeating-linear-gradient(90deg, rgb(var(--line) / 0.16) 0 1px, transparent 1px 40px),
-    radial-gradient(circle at 92% 92%, rgb(var(--pole-a)) 0 14%, transparent 15%),
-    radial-gradient(circle at 6% 96%, rgb(var(--pole-b)) 0 9%, transparent 10%);
+    repeating-linear-gradient(90deg, rgb(var(--line) / 0.14) 0 1px, transparent 1px 40px),
+    radial-gradient(circle at 92% 92%, rgb(var(--pole-a) / 0.85) 0 14%, transparent 15%),
+    radial-gradient(circle at 6% 96%, rgb(var(--pole-b) / 0.8) 0 9%, transparent 10%);
 }
 
 /* Графические фигуры */
 .hatch {
   background-image: repeating-linear-gradient(
     45deg,
-    rgb(var(--ink) / 0.85) 0 2px,
+    rgb(var(--ink) / 0.8) 0 2px,
     transparent 2px 9px
   );
 }
 
 .dots {
-  background-image: radial-gradient(rgb(var(--ink) / 0.55) 1.4px, transparent 1.5px);
+  background-image: radial-gradient(rgb(var(--ink) / 0.4) 1.4px, transparent 1.5px);
   background-size: 10px 10px;
 }
 
 .diagonals {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgb(var(--ink)) 0 6px,
-    rgb(var(--accent)) 6px 12px
+    rgb(var(--ink) / 0.8) 0 6px,
+    transparent 6px 12px
   );
 }
 

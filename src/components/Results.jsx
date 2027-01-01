@@ -34,7 +34,7 @@ function SectionHead({ index, title, hint }) {
         <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
           {index}
         </span>
-        <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink">{title}</h2>
+        <h2 className="text-[15px] font-semibold text-ink">{title}</h2>
       </div>
       {hint && <span className="text-[10px] uppercase tracking-[0.1em] text-muted">{hint}</span>}
     </div>
@@ -90,13 +90,13 @@ export default function Results({
         <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
           <div className="border-line p-5 sm:p-8 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 {isGuest ? 'Загруженный профиль' : 'Портрет по 20 осям'}
               </span>
               <span className="kicker">Код {code.slice(0, 6)}…{code.slice(-4)}</span>
             </div>
 
-            <h1 className="mt-5 max-w-3xl text-[27px] font-bold uppercase leading-[0.98] tracking-tightest text-ink sm:text-[42px]">
+            <h1 className="mt-5 max-w-3xl text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[36px]">
               {result.title}
             </h1>
 
@@ -106,7 +106,7 @@ export default function Results({
                   Ближайшая ветвь
                 </div>
                 <div className="mt-1 flex items-baseline justify-between gap-2">
-                  <span className="text-[12px] font-bold uppercase leading-tight text-ink">
+                  <span className="text-[13px] font-semibold leading-tight text-ink">
                     {result.primary.ideology.title}
                   </span>
                   <span className="num text-2xl font-bold leading-none tabular-nums text-ink">
@@ -119,7 +119,7 @@ export default function Results({
                   Альтернатива
                 </div>
                 <div className="mt-1 flex items-baseline justify-between gap-2">
-                  <span className="text-[12px] font-bold uppercase leading-tight text-ink">
+                  <span className="text-[13px] font-semibold leading-tight text-ink">
                     {result.alternative.ideology.title}
                   </span>
                   <span className="num text-2xl font-bold leading-none tabular-nums text-ink">
@@ -136,7 +136,7 @@ export default function Results({
 
             <div className="mt-6">
               <div className="mb-2 flex items-center justify-between border-b-2 border-line pb-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink">
+                <span className="text-[11px] font-semibold text-ink">
                   Перевод на обычный язык
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.12em] text-muted">4 сферы</span>
@@ -162,8 +162,8 @@ export default function Results({
 
           {/* Сайдбар с действиями и графиком */}
           <div className="flex flex-col">
-            <div className="grain mesh-amber relative flex min-h-[150px] flex-col justify-between p-5 text-[#12100e]">
-              <span className="relative z-[2] text-[9px] font-bold uppercase tracking-[0.2em] text-[#12100e]">
+            <div className="grain mesh-amber relative flex min-h-[150px] flex-col justify-between p-5 text-[#241f18]">
+              <span className="relative z-[2] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#241f18]">
                 Индекс совпадения
               </span>
               <div className="relative z-[2] flex items-end justify-between">
@@ -265,7 +265,7 @@ export default function Results({
                 >
                   <div className="grid grid-cols-[1fr_auto_auto] items-center px-4 py-3 sm:grid-cols-[1.4fr_auto_auto_auto]">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink">
+                      <span className="text-[13px] font-semibold text-ink">
                         {gap.sphere.title}
                       </span>
                       {gap.highlight && (
@@ -344,7 +344,7 @@ export default function Results({
                     className={`p-3 ${item.dissonance ? 'bg-poleB-tint' : 'bg-surface'}`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.04em] text-ink">
+                      <span className="text-[11px] font-semibold leading-tight text-ink">
                         {item.concept.term}
                       </span>
                       {item.dissonance && (
@@ -353,7 +353,7 @@ export default function Results({
                     </div>
                     <div className="num mt-1.5 flex items-center justify-between text-[10px] tabular-nums text-muted">
                       {item.unknown ? (
-                        <span className="uppercase tracking-[0.06em]">незнаком</span>
+                        <span>незнакомый</span>
                       ) : (
                         <>
                           <span>

@@ -32,14 +32,14 @@ export default function Header({
             className="group flex items-center gap-2.5 text-left"
             aria-label="На главную"
           >
-            <span className="flex h-9 w-9 items-center justify-center bg-ink text-[13px] font-bold leading-none text-paper transition-colors group-hover:bg-accent group-hover:text-[#12100e]">
+            <span className="flex h-9 w-9 items-center justify-center bg-ink text-[13px] font-bold leading-none text-paper transition-colors group-hover:bg-accent group-hover:text-ink">
               20
             </span>
             <span className="leading-none">
-              <span className="block text-[15px] font-bold uppercase tracking-swiss text-ink">
+              <span className="block text-[16px] font-semibold tracking-tight text-ink">
                 20 осей
               </span>
-              <span className="mt-1 hidden text-[9px] font-bold uppercase tracking-[0.22em] text-muted sm:block">
+              <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-muted sm:block">
                 карта взглядов без ярлыков
               </span>
             </span>
@@ -50,7 +50,7 @@ export default function Header({
               <button
                 type="button"
                 onClick={() => onNavigate('results')}
-                className="hidden items-center gap-1.5 border-2 border-line px-2.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper md:inline-flex"
+                className="hidden items-center gap-1.5 border-2 border-line px-2.5 py-2 text-[11px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper md:inline-flex"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> К портрету
               </button>
@@ -59,7 +59,7 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenCode}
-              className="inline-flex items-center gap-1.5 border-2 border-line px-2 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper sm:px-2.5"
+              className="inline-flex items-center gap-1.5 border-2 border-line px-2 py-2 text-[11px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:px-2.5"
               title="Вставить или скопировать код профиля"
             >
               <KeyRound className="h-3.5 w-3.5" />
@@ -69,9 +69,9 @@ export default function Header({
             <button
               type="button"
               onClick={onSandbox}
-              className={`inline-flex items-center gap-1.5 border-2 border-line px-2.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors sm:px-3 ${
+              className={`inline-flex items-center gap-1.5 border-2 border-line px-2.5 py-2 text-[11px] font-semibold transition-colors sm:px-3 ${
                 isSandbox
-                  ? 'bg-accent text-[#12100e]'
+                  ? 'bg-accent text-ink'
                   : 'bg-transparent text-ink hover:bg-ink hover:text-paper'
               }`}
             >
@@ -109,19 +109,19 @@ export default function Header({
                     active
                       ? 'bg-ink text-paper'
                       : done
-                        ? 'bg-surface text-ink hover:bg-accent hover:text-[#12100e]'
+                        ? 'bg-surface text-ink hover:bg-accent hover:text-ink'
                         : 'text-muted hover:bg-surface hover:text-ink'
                   }`}
                   title={step.label}
                 >
                   <span
                     className={`num text-[9px] font-bold tabular-nums ${
-                      active ? 'text-accent' : done ? 'text-poleA-deep' : 'text-muted'
+                      active ? 'text-paper/70' : done ? 'text-poleA-deep' : 'text-muted'
                     }`}
                   >
                     0{index + 1}
                   </span>
-                  <span className="truncate text-[9px] font-bold uppercase tracking-[0.1em] sm:text-[10px]">
+                  <span className="truncate text-[10px] font-medium sm:text-[11px]">
                     {step.label}
                   </span>
                 </button>
@@ -132,7 +132,7 @@ export default function Header({
       </div>
 
       {isSandbox && (
-        <div className="border-t-2 border-line bg-accent px-4 py-1 text-center text-[9px] font-bold uppercase tracking-[0.24em] text-[#12100e] sm:px-6">
+        <div className="border-t-2 border-line bg-accent px-4 py-1 text-center text-[10px] font-semibold text-ink sm:px-6">
           Режим песочницы · расчёт в реальном времени
         </div>
       )}

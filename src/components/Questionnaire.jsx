@@ -35,14 +35,14 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
         <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-line p-5 sm:p-7">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 Шаг 2 / 3
               </span>
               <span className="kicker">
                 {testLength === 'express' ? 'Экспресс · 40 вопросов' : 'Полный · 80 вопросов'}
               </span>
             </div>
-            <h1 className="mt-4 text-[26px] font-bold uppercase leading-[0.95] tracking-tightest text-ink sm:text-[36px]">
+            <h1 className="mt-4 text-[26px] font-bold leading-tight tracking-tight text-ink sm:text-[34px]">
               Отношение
               <br className="sm:hidden" /> к утверждениям
             </h1>
@@ -66,7 +66,7 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-[11px] sm:px-7">
           <span className="text-muted">
             Блок {currentBlock?.id} · <span className="text-ink">{currentBlock?.title}</span>
           </span>
@@ -89,12 +89,12 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
                   <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
                     {String(number).padStart(2, '0')}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <span className="text-[11px] text-muted">
                     Ось {axis.id} · {axis.name}
                   </span>
                 </div>
                 {typeof selected === 'number' && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.12em] text-poleA-deep">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-poleA-deep">
                     <Check className="h-3 w-3" strokeWidth={3} /> ответ
                   </span>
                 )}
@@ -111,8 +111,8 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
                         key={option.value}
                         type="button"
                         onClick={() => onAnswer(q.id, option.value)}
-                        className={`flex items-center justify-between gap-2 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.04em] transition-colors sm:flex-col sm:items-start sm:gap-1 sm:py-3 sm:text-[10px] sm:leading-tight ${
-                          active ? 'bg-ink text-paper' : 'bg-surface text-muted hover:bg-accent hover:text-[#12100e]'
+                        className={`flex items-center justify-between gap-2 px-3 py-2.5 text-left text-[12px] font-medium transition-colors sm:flex-col sm:items-start sm:gap-1 sm:py-3 sm:text-[11px] sm:leading-tight ${
+                          active ? 'bg-ink text-paper' : 'bg-surface text-muted hover:bg-accent hover:text-ink'
                         } ${
                           index < ANSWER_OPTIONS.length - 1
                             ? 'border-line border-b-2 sm:border-b-0 sm:border-r-2'
@@ -143,7 +143,7 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
         </button>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="hidden text-[10px] uppercase tracking-[0.12em] text-muted sm:inline">
+          <span className="hidden text-[11px] text-muted sm:inline">
             {answeredCount < questions.length
               ? `Без ответа: ${questions.length - answeredCount} — примутся как нейтральные`
               : 'Все вопросы заполнены'}
@@ -163,7 +163,7 @@ export default function Questionnaire({ testLength, answers, onAnswer, onBack, o
         </div>
       </div>
 
-      <p className="border-2 border-line px-4 py-2.5 text-[10px] uppercase tracking-[0.1em] text-muted">
+      <p className="border-2 border-line px-4 py-2.5 text-[11px] text-muted">
         Можно вернуться к прошлым вопросам и поменять ответ — расчёт обновится сам
       </p>
     </div>

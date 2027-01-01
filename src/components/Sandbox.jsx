@@ -17,12 +17,12 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
         <div className="grid lg:grid-cols-[1.3fr_0.7fr]">
           <div className="border-line p-5 sm:p-7 lg:border-r-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#12100e]">
+              <span className="border-2 border-line bg-accent px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink">
                 Песочница · 20 осей
               </span>
               <span className="kicker">пересчёт в реальном времени</span>
             </div>
-            <h1 className="mt-4 text-[28px] font-bold uppercase leading-[0.94] tracking-tightest text-ink sm:text-[40px]">
+            <h1 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[36px]">
               Настройте
               <br />
               шкалы вручную
@@ -35,10 +35,10 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
           </div>
 
           <div className="grain mesh-teal relative flex min-h-[180px] flex-col justify-between p-5">
-            <span className="relative z-[2] w-fit bg-[#12100e] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d6f05c]">
+            <span className="relative z-[2] w-fit bg-[#241f18] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E4DED1]">
               Живой портрет
             </span>
-            <p className="relative z-[2] mt-6 w-fit bg-[#12100e] p-3 text-[12px] font-bold uppercase leading-tight tracking-[0.02em] text-[#f5f2ea]">
+            <p className="relative z-[2] mt-6 w-fit bg-[#241f18] p-3 text-[12px] font-semibold leading-tight text-[#E4DED1]">
               {result.title}
             </p>
           </div>
@@ -57,7 +57,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                   <span className="num bg-ink px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-paper">
                     {String(block.id).padStart(2, '0')}
                   </span>
-                  <h2 className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
+                  <h2 className="text-[13px] font-semibold text-ink">
                     {block.title}
                   </h2>
                 </div>
@@ -75,7 +75,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                       <div className="flex items-center justify-between gap-2">
                         <label
                           htmlFor={`axis-${axis.id}`}
-                          className="flex items-baseline gap-1.5 text-[11px] font-bold uppercase tracking-[0.04em] text-ink"
+                          className="flex items-baseline gap-1.5 text-[12px] font-medium text-ink"
                         >
                           <span className="num text-muted">{String(axis.id).padStart(2, '0')}</span>
                           {axis.name}
@@ -100,7 +100,7 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                         />
                       </div>
 
-                      <div className="mt-1 flex items-start justify-between gap-3 text-[9px] font-bold uppercase leading-tight tracking-[0.03em]">
+                      <div className="mt-1 flex items-start justify-between gap-3 text-[10px] font-medium leading-tight">
                         <span className="max-w-[48%] text-poleA-deep">
                           {left}% · {axis.poleA.label}
                         </span>
@@ -119,30 +119,30 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <div className="border-2 border-line bg-ink text-paper">
             <div className="flex items-center justify-between border-b-2 border-paper/25 px-4 py-2.5">
-              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-accent">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/70">
                 Живой расчёт
               </span>
               <SlidersHorizontal className="h-3.5 w-3.5" />
             </div>
 
             <div className="p-4">
-              <h2 className="text-[15px] font-bold uppercase leading-tight tracking-[0.02em]">
+              <h2 className="text-[15px] font-semibold leading-snug">
                 {result.title}
               </h2>
 
               <div className="mt-4 space-y-0 border-2 border-paper/25">
                 <div className="flex items-center justify-between gap-2 border-b-2 border-paper/25 px-2.5 py-2 text-[10px]">
-                  <span className="uppercase tracking-[0.08em] text-paper/60">Ближайшая</span>
-                  <span className="num font-bold tabular-nums text-accent">{result.primary.match}%</span>
+                  <span className="text-paper/60">Ближайшая</span>
+                  <span className="num font-bold tabular-nums text-paper">{result.primary.match}%</span>
                 </div>
-                <div className="px-2.5 py-2 text-[10px] font-bold uppercase tracking-[0.04em]">
+                <div className="px-2.5 py-2 text-[11px] font-semibold">
                   {result.primary.ideology.title}
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t-2 border-paper/25 px-2.5 py-2 text-[10px]">
-                  <span className="uppercase tracking-[0.08em] text-paper/60">Альтернатива</span>
+                  <span className="text-paper/60">Альтернатива</span>
                   <span className="num font-bold tabular-nums">{result.alternative.match}%</span>
                 </div>
-                <div className="border-t-2 border-paper/25 px-2.5 py-2 text-[10px] font-bold uppercase tracking-[0.04em]">
+                <div className="border-t-2 border-paper/25 px-2.5 py-2 text-[11px] font-semibold">
                   {result.alternative.ideology.title}
                 </div>
               </div>
@@ -155,21 +155,21 @@ export default function Sandbox({ axes, onChange, onApply, onOpenCode }) {
                 <button
                   type="button"
                   onClick={onApply}
-                  className="flex w-full items-center justify-center gap-2 border-2 border-paper bg-accent px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#12100e] transition-colors hover:bg-paper hover:text-ink"
+                  className="flex w-full items-center justify-center gap-2 border-2 border-paper bg-accent px-3 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:bg-paper hover:text-ink"
                 >
                   Открыть полный портрет <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={onOpenCode}
-                  className="flex w-full items-center justify-center gap-2 border-2 border-paper bg-transparent px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-paper hover:text-ink"
+                  className="flex w-full items-center justify-center gap-2 border-2 border-paper bg-transparent px-3 py-2.5 text-[11px] font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
                 >
                   <Share2 className="h-3.5 w-3.5" /> Код профиля
                 </button>
                 <button
                   type="button"
                   onClick={() => onChange(Array(20).fill(50))}
-                  className="flex w-full items-center justify-center gap-2 border-2 border-paper/40 bg-transparent px-3 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-paper/80 transition-colors hover:bg-paper hover:text-ink"
+                  className="flex w-full items-center justify-center gap-2 border-2 border-paper/40 bg-transparent px-3 py-2.5 text-[11px] font-semibold text-paper/80 transition-colors hover:bg-paper hover:text-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> Сбросить к 50%
                 </button>
