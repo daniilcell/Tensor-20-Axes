@@ -1,46 +1,55 @@
-import React, { useState } from 'react'
-import { X, KeyRound, Copy, Check, ArrowRight, AlertCircle } from 'lucide-react'
-import { decodeProfile, encodeProfile } from '../engine/score.js'
+import React, { useState } from "react";
+import {
+  X,
+  KeyRound,
+  Copy,
+  Check,
+  ArrowRight,
+  AlertCircle,
+} from "lucide-react";
+import { decodeProfile, encodeProfile } from "../engine/score.js";
 
 export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
-  const [input, setInput] = useState('')
-  const [error, setError] = useState('')
-  const [copied, setCopied] = useState(null)
+  const [input, setInput] = useState("");
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState(null);
 
-  if (!open) return null
+  if (!open) return null;
 
-  const code = encodeProfile(axes)
-  const shareUrl = `${window.location.origin}${window.location.pathname}#profile=${code}`
+  const code = encodeProfile(axes);
+  const shareUrl = `${window.location.origin}${window.location.pathname}#profile=${code}`;
 
   const copy = async (text, kind) => {
     try {
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(text);
     } catch {
-      const area = document.createElement('textarea')
-      area.value = text
-      area.style.position = 'fixed'
-      area.style.opacity = '0'
-      document.body.appendChild(area)
-      area.select()
-      document.execCommand('copy')
-      area.remove()
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
     }
-    setCopied(kind)
-    window.setTimeout(() => setCopied(null), 2200)
-  }
+    setCopied(kind);
+    window.setTimeout(() => setCopied(null), 2200);
+  };
 
   const load = (event) => {
-    event.preventDefault()
-    const parsed = decodeProfile(input)
+    event.preventDefault();
+    const parsed = decodeProfile(input);
     if (!parsed) {
-      setError('Не удалось распознать код. Ожидается строка из 40 символов или 20 чисел через дефис.')
-      return
+      setError(
+        "Не удалось распознать код. Ожидается строка из 40 символов или 20 чисел через дефис.",
+      );
+      return;
     }
-    setError('')
-    setInput('')
-    onLoadProfile(parsed)
-    onClose()
-  }
+    setError("");
+    setInput("");
+    onLoadProfile(parsed);
+    onClose();
+  };
 
   return (
     <div
@@ -51,14 +60,16 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
       aria-label="Код профиля"
     >
       <div
-        className="w-full max-w-lg border-2 border-line bg-surface animate-fadeUp"
+        className="w-full max-w-lg border-2 border-line bg-surface/85 backdrop-blur-2xl animate-fadeUp"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b-2 border-line px-4 py-3">
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 text-ink" strokeWidth={2} />
             <div>
-              <h2 className="text-[13px] font-semibold text-ink">Код профиля</h2>
+              <h2 className="text-[13px] font-semibold text-ink">
+                Код профиля
+              </h2>
               <p className="text-[10px] text-muted">20 осей в строке</p>
             </div>
           </div>
@@ -82,27 +93,27 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
           <div className="mt-2 flex flex-wrap gap-1.5">
             <button
               type="button"
-              onClick={() => copy(shareUrl, 'url')}
+              onClick={() => copy(shareUrl, "url")}
               className="btn-secondary flex-1"
             >
-              {copied === 'url' ? (
+              {copied === "url" ? (
                 <Check className="h-3.5 w-3.5 text-poleA-deep" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              {copied === 'url' ? 'Скопировано' : 'Ссылка'}
+              {copied === "url" ? "Скопировано" : "Ссылка"}
             </button>
             <button
               type="button"
-              onClick={() => copy(code, 'code')}
+              onClick={() => copy(code, "code")}
               className="btn-secondary flex-1"
             >
-              {copied === 'code' ? (
+              {copied === "code" ? (
                 <Check className="h-3.5 w-3.5 text-poleA-deep" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              {copied === 'code' ? 'Скопировано' : 'Код'}
+              {copied === "code" ? "Скопировано" : "Код"}
             </button>
           </div>
         </div>
@@ -119,8 +130,8 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
             type="text"
             value={input}
             onChange={(event) => {
-              setInput(event.target.value)
-              if (error) setError('')
+              setInput(event.target.value);
+              if (error) setError("");
             }}
             placeholder="код или ссылка #profile=..."
             className="field mt-1.5"
@@ -136,5 +147,5 @@ export default function CodeModal({ open, onClose, axes, onLoadProfile }) {
         </form>
       </div>
     </div>
-  )
+  );
 }
