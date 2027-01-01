@@ -515,6 +515,11 @@ export function encodeProfile(values) {
 export function decodeProfile(input) {
   if (!input || typeof input !== 'string') return null
   let raw = input.trim()
+  // Принимаем и полную ссылку вида https://...#profile=..., и сам код
+  const hashIndex = raw.indexOf('#')
+  if (hashIndex !== -1) raw = raw.slice(hashIndex + 1)
+  const queryIndex = raw.indexOf('?')
+  if (queryIndex !== -1) raw = raw.slice(queryIndex + 1)
   if (raw.startsWith('#profile=')) raw = raw.slice('#profile='.length)
   if (raw.startsWith('profile=')) raw = raw.slice('profile='.length)
   raw = raw.replace(/\s+/g, '')
